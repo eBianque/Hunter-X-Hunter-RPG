@@ -1,0 +1,7 @@
+# Netlify reconhece o Next.js sozinho (adaptador OpenNext). Este arquivo só
+# deixa explícitos o comando de build e a versão do Node.
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"

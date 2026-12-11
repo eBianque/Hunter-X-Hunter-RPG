@@ -1,0 +1,384 @@
+{
+  "_nota": "Exemplos para conhecer o site: 6 NPCs, uma organização e duas sessões. Tudo marcado como exemplo; pode apagar.",
+  "fichas": [
+    {
+      "id": "f0000000-0000-4000-8000-000000000001",
+      "tipo": "npc",
+      "dono_id": null,
+      "origem_id": "mafioso",
+      "tipo_nen_id": null,
+      "nao_desperto": true,
+      "pericias": {
+        "luta": 35,
+        "forca": 30,
+        "vigor": 30,
+        "intimidacao": 20,
+        "armas_de_fogo": 30,
+        "armas_brancas": 20,
+        "esquiva": 15,
+        "atletismo": 15,
+        "percepcao": 10,
+        "submundo": 10
+      },
+      "pericias_nen": {},
+      "habilidades": [
+        "rasteira",
+        "tiro_medido"
+      ],
+      "hatsu": [],
+      "extra": {
+        "idade": "34"
+      },
+      "nivel_ameaca": "ameaca_1",
+      "tags": [
+        "exemplo",
+        "capanga",
+        "bando-de-oro"
+      ],
+      "notas": "Músculo do bando. Fala pouco e bate primeiro. Some quando o chefe não está olhando.",
+      "publico": false,
+      "nome": "Dario Brasa"
+    },
+    {
+      "id": "f0000000-0000-4000-8000-000000000002",
+      "tipo": "npc",
+      "dono_id": null,
+      "origem_id": "lutador_de_arena",
+      "tipo_nen_id": "intensificador",
+      "nao_desperto": false,
+      "pericias": {
+        "luta": 45,
+        "esquiva": 35,
+        "vigor": 50,
+        "forca": 40,
+        "percepcao": 35,
+        "atletismo": 30,
+        "intuicao": 30,
+        "agilidade": 20,
+        "presenca": 10,
+        "vontade": 20
+      },
+      "pericias_nen": {
+        "ten": 25,
+        "ren": 20,
+        "zetsu": 15
+      },
+      "habilidades": [
+        "golpe_de_abertura",
+        "encaixar_o_golpe",
+        "leitura_de_guarda"
+      ],
+      "hatsu": [],
+      "extra": {
+        "idade": "29"
+      },
+      "nivel_ameaca": "ameaca_2",
+      "tags": [
+        "exemplo",
+        "guarda-costas",
+        "bando-de-oro"
+      ],
+      "notas": "Ex-campeã da Arena Celestial, contratada como guarda pessoal de Oro. Hatsu em branco para o mestre escrever.",
+      "publico": false,
+      "nome": "Ilse Varga"
+    },
+    {
+      "id": "f0000000-0000-4000-8000-000000000003",
+      "tipo": "fera",
+      "dono_id": null,
+      "origem_id": null,
+      "tipo_nen_id": null,
+      "nao_desperto": true,
+      "pericias": {
+        "forca": 35,
+        "agilidade": 45,
+        "vigor": 40,
+        "atletismo": 50,
+        "percepcao": 45,
+        "rastreamento": 55,
+        "luta": 35,
+        "furtividade": 40,
+        "esquiva": 30
+      },
+      "pericias_nen": {},
+      "habilidades": [
+        "rastro_frio",
+        "arrancada",
+        "olho_treinado"
+      ],
+      "hatsu": [],
+      "extra": {
+        "tamanho": "Grande, cerca de 2,5 m do focinho à cauda",
+        "habitat": "Florestas de pinheiro e encostas nevadas",
+        "comportamento": "Caça em matilha ao entardecer; cerca a presa antes de atacar; evita fogo."
+      },
+      "nivel_ameaca": "ameaca_2",
+      "tags": [
+        "exemplo",
+        "matilha",
+        "floresta"
+      ],
+      "notas": "Raramente sozinho: aparece em grupos de três a cinco.",
+      "publico": false,
+      "nome": "Lobo-de-cinza"
+    },
+    {
+      "id": "f0000000-0000-4000-8000-000000000004",
+      "tipo": "npc",
+      "dono_id": null,
+      "origem_id": "cacador_de_recompensas",
+      "tipo_nen_id": "emissor",
+      "nao_desperto": false,
+      "pericias": {
+        "arremesso": 45,
+        "rastreamento": 45,
+        "investigacao": 45,
+        "percepcao": 40,
+        "furtividade": 40,
+        "agilidade": 50,
+        "esquiva": 45,
+        "luta": 35,
+        "enganacao": 30,
+        "intuicao": 30,
+        "vigor": 40,
+        "atletismo": 35,
+        "submundo": 25,
+        "vontade": 30
+      },
+      "pericias_nen": {
+        "ten": 25,
+        "ren": 40,
+        "zetsu": 20,
+        "gyo": 5
+      },
+      "habilidades": [
+        "salva_de_arremessos",
+        "sombra",
+        "reconstituicao"
+      ],
+      "hatsu": [],
+      "extra": {
+        "idade": "31",
+        "licenca": "Hunter de Recompensas (uma estrela)"
+      },
+      "nivel_ameaca": "ameaca_3",
+      "tags": [
+        "exemplo",
+        "rival",
+        "hunter"
+      ],
+      "notas": "Hunter de uma estrela, sempre um passo à frente do grupo na mesma recompensa.",
+      "publico": false,
+      "nome": "Kazu Renner"
+    },
+    {
+      "id": "f0000000-0000-4000-8000-000000000005",
+      "tipo": "npc",
+      "dono_id": null,
+      "origem_id": "hacker",
+      "tipo_nen_id": null,
+      "nao_desperto": true,
+      "pericias": {
+        "tecnologia": 45,
+        "investigacao": 30,
+        "enganacao": 35,
+        "submundo": 30,
+        "negociacao": 30,
+        "percepcao": 15,
+        "documentacao": 25,
+        "idiomas_outras": 25,
+        "prestidigitacao": 20,
+        "jogos_e_apostas": 20
+      },
+      "pericias_nen": {},
+      "habilidades": [
+        "engenharia_reversa",
+        "mentira_redonda",
+        "preco_real"
+      ],
+      "hatsu": [],
+      "extra": {
+        "idade": "24"
+      },
+      "nivel_ameaca": "ameaca_1",
+      "tags": [
+        "exemplo",
+        "informante",
+        "bando-de-oro"
+      ],
+      "notas": "Vende a mesma informação para os dois lados. Os 20 pontos em Jogos e Apostas ficaram órfãos quando a perícia saiu do sistema.",
+      "publico": false,
+      "nome": "Mirela Tosh"
+    },
+    {
+      "id": "f0000000-0000-4000-8000-000000000006",
+      "tipo": "npc",
+      "dono_id": null,
+      "origem_id": "mafioso",
+      "tipo_nen_id": "manipulador",
+      "nao_desperto": false,
+      "pericias": {
+        "intimidacao": 60,
+        "presenca": 50,
+        "submundo": 50,
+        "negociacao": 45,
+        "persuasao": 40,
+        "enganacao": 35,
+        "intuicao": 45,
+        "vontade": 50,
+        "armas_de_fogo": 25,
+        "percepcao": 30,
+        "investigacao": 20,
+        "documentacao": 15
+      },
+      "pericias_nen": {
+        "ten": 30,
+        "ren": 35,
+        "zetsu": 20,
+        "en": 0
+      },
+      "habilidades": [
+        "peso_do_nome",
+        "ler_a_sala",
+        "mao_firme"
+      ],
+      "hatsu": [],
+      "extra": {
+        "idade": "52"
+      },
+      "nivel_ameaca": "ameaca_3",
+      "tags": [
+        "exemplo",
+        "chefe",
+        "bando-de-oro"
+      ],
+      "notas": "Controla apostas e contrabando no porto velho. Nunca está sozinho.",
+      "publico": false,
+      "nome": "Gaspard Oro"
+    }
+  ],
+  "organizacoes": [
+    {
+      "id": "c0000000-0000-4000-8000-000000000001",
+      "nome": "Bando de Oro",
+      "resumo": "Grupo que controla as apostas e o contrabando do porto velho.",
+      "objetivos": "Entrar no leilão subterrâneo da cidade antes do fim do ano.",
+      "segredos": "Oro deve dinheiro a uma família maior e usa o bando para pagar a dívida.",
+      "membros": [
+        {
+          "ficha_id": "f0000000-0000-4000-8000-000000000006",
+          "funcao": "Chefe"
+        },
+        {
+          "ficha_id": "f0000000-0000-4000-8000-000000000002",
+          "funcao": "Guarda pessoal"
+        },
+        {
+          "ficha_id": "f0000000-0000-4000-8000-000000000001",
+          "funcao": "Músculo"
+        },
+        {
+          "ficha_id": "f0000000-0000-4000-8000-000000000005",
+          "funcao": "Olhos e ouvidos"
+        }
+      ],
+      "publico": false
+    }
+  ],
+  "sessoes": [
+    {
+      "id": "d0000000-0000-4000-8000-000000000001",
+      "numero": 1,
+      "titulo": "O porto velho (exemplo)",
+      "data": "2026-12-05",
+      "status": "jogada",
+      "preparacao": {
+        "objetivo": "Apresentar o Bando de Oro e o rival do grupo.",
+        "cenas": [
+          {
+            "id": "i1",
+            "texto": "Chegada ao porto atrás da recompensa",
+            "feito": true
+          },
+          {
+            "id": "i2",
+            "texto": "Mirela vende a pista",
+            "feito": true
+          },
+          {
+            "id": "i3",
+            "texto": "Briga com Dario no armazém",
+            "feito": true
+          },
+          {
+            "id": "i4",
+            "texto": "Kazu aparece no telhado",
+            "feito": false
+          }
+        ],
+        "npcs": [
+          "f0000000-0000-4000-8000-000000000001",
+          "f0000000-0000-4000-8000-000000000005",
+          "f0000000-0000-4000-8000-000000000004"
+        ],
+        "ganchos": "O alvo da recompensa trabalha para Oro.",
+        "notas": ""
+      },
+      "registro": {
+        "resumo": "O grupo chegou ao porto velho atrás de uma recompensa e esbarrou em Kazu Renner, que caçava o mesmo alvo. Mirela vendeu a pista para os dois lados. A noite terminou com Dario no chão e o alvo fugindo de barco.",
+        "detalhes": "Dario jurou vingança.\nKazu viu alguém do grupo usar Ren e anotou o nome.\nA cena do telhado não aconteceu; fica para depois.",
+        "ideias": [
+          {
+            "id": "i5",
+            "texto": "Kazu propõe uma aliança temporária"
+          },
+          {
+            "id": "i6",
+            "texto": "Gaspard manda chamar o grupo",
+            "usada": true
+          },
+          {
+            "id": "i7",
+            "texto": "Mirela deve dinheiro a Oro"
+          }
+        ]
+      }
+    },
+    {
+      "id": "d0000000-0000-4000-8000-000000000002",
+      "numero": 2,
+      "titulo": "Convite do chefe (exemplo)",
+      "data": "2026-12-12",
+      "status": "planejada",
+      "preparacao": {
+        "objetivo": "Encontro com Gaspard Oro; o grupo decide se trabalha para ele.",
+        "cenas": [
+          {
+            "id": "i8",
+            "texto": "Dario entrega o convite, de cara amarrada"
+          },
+          {
+            "id": "i9",
+            "texto": "Jantar com Gaspard, Ilse de pé atrás dele"
+          },
+          {
+            "id": "i10",
+            "texto": "A proposta: tirar Kazu do caminho"
+          }
+        ],
+        "npcs": [
+          "f0000000-0000-4000-8000-000000000006",
+          "f0000000-0000-4000-8000-000000000002",
+          "f0000000-0000-4000-8000-000000000001"
+        ],
+        "ganchos": "Se recusarem, Ilse passa a seguir o grupo.",
+        "notas": ""
+      },
+      "registro": {
+        "resumo": "",
+        "detalhes": "",
+        "ideias": []
+      }
+    }
+  ]
+}

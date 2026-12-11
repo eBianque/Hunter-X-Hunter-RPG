@@ -1,0 +1,1582 @@
+{
+  "formato": 1,
+  "grupos_pericia": [
+    {
+      "id": "fisicas",
+      "nome": "Físicas"
+    },
+    {
+      "id": "mente_e_percepcao",
+      "nome": "Mente e Percepção"
+    },
+    {
+      "id": "sociais",
+      "nome": "Sociais"
+    },
+    {
+      "id": "conhecimento",
+      "nome": "Conhecimento"
+    },
+    {
+      "id": "oficio",
+      "nome": "Ofício"
+    }
+  ],
+  "pericias": [
+    {
+      "id": "forca",
+      "nome": "Força",
+      "grupo_id": "fisicas",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "agilidade",
+      "nome": "Agilidade",
+      "grupo_id": "fisicas",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "vigor",
+      "nome": "Vigor",
+      "grupo_id": "fisicas",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "atletismo",
+      "nome": "Atletismo",
+      "grupo_id": "fisicas",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "esquiva",
+      "nome": "Esquiva",
+      "grupo_id": "fisicas",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "luta",
+      "nome": "Luta",
+      "grupo_id": "fisicas",
+      "base": 15,
+      "ativa": true
+    },
+    {
+      "id": "armas_brancas",
+      "nome": "Armas Brancas",
+      "grupo_id": "fisicas",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "arremesso",
+      "nome": "Arremesso",
+      "grupo_id": "fisicas",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "armas_de_fogo",
+      "nome": "Armas de Fogo",
+      "grupo_id": "fisicas",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "furtividade",
+      "nome": "Furtividade",
+      "grupo_id": "fisicas",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "vontade",
+      "nome": "Vontade",
+      "grupo_id": "mente_e_percepcao",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "percepcao",
+      "nome": "Percepção",
+      "grupo_id": "mente_e_percepcao",
+      "base": 15,
+      "ativa": true
+    },
+    {
+      "id": "investigacao",
+      "nome": "Investigação",
+      "grupo_id": "mente_e_percepcao",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "rastreamento",
+      "nome": "Rastreamento",
+      "grupo_id": "mente_e_percepcao",
+      "base": 5,
+      "ativa": true
+    },
+    {
+      "id": "intuicao",
+      "nome": "Intuição",
+      "grupo_id": "mente_e_percepcao",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "presenca",
+      "nome": "Presença",
+      "grupo_id": "sociais",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "persuasao",
+      "nome": "Persuasão",
+      "grupo_id": "sociais",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "enganacao",
+      "nome": "Enganação",
+      "grupo_id": "sociais",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "intimidacao",
+      "nome": "Intimidação",
+      "grupo_id": "sociais",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "negociacao",
+      "nome": "Negociação",
+      "grupo_id": "sociais",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "documentacao",
+      "nome": "Documentação",
+      "grupo_id": "conhecimento",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "medicina",
+      "nome": "Medicina",
+      "grupo_id": "conhecimento",
+      "base": 5,
+      "ativa": true
+    },
+    {
+      "id": "ciencias",
+      "nome": "Ciências",
+      "grupo_id": "conhecimento",
+      "base": 5,
+      "ativa": true
+    },
+    {
+      "id": "historia_e_arqueologia",
+      "nome": "História e Arqueologia",
+      "grupo_id": "conhecimento",
+      "base": 5,
+      "ativa": true
+    },
+    {
+      "id": "fauna_e_flora",
+      "nome": "Fauna e Flora",
+      "grupo_id": "conhecimento",
+      "base": 5,
+      "ativa": true
+    },
+    {
+      "id": "tecnologia",
+      "nome": "Tecnologia",
+      "grupo_id": "conhecimento",
+      "base": 5,
+      "ativa": true
+    },
+    {
+      "id": "adestramento",
+      "nome": "Adestramento",
+      "grupo_id": "conhecimento",
+      "base": 5,
+      "ativa": true
+    },
+    {
+      "id": "submundo",
+      "nome": "Submundo",
+      "grupo_id": "conhecimento",
+      "base": 5,
+      "ativa": true
+    },
+    {
+      "id": "sobrevivencia",
+      "nome": "Sobrevivência",
+      "grupo_id": "oficio",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "prestidigitacao",
+      "nome": "Prestidigitação",
+      "grupo_id": "oficio",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "pilotagem",
+      "nome": "Pilotagem",
+      "grupo_id": "oficio",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "gastronomia",
+      "nome": "Gastronomia",
+      "grupo_id": "oficio",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "cartografia",
+      "nome": "Cartografia",
+      "grupo_id": "oficio",
+      "base": 10,
+      "ativa": true
+    },
+    {
+      "id": "idiomas_nativa",
+      "nome": "Idiomas (nativa)",
+      "grupo_id": "oficio",
+      "base": 60,
+      "ativa": true
+    },
+    {
+      "id": "idiomas_outras",
+      "nome": "Idiomas (outras)",
+      "grupo_id": "oficio",
+      "base": 1,
+      "ativa": true
+    }
+  ],
+  "pericias_nen": [
+    {
+      "id": "ten",
+      "nome": "Ten",
+      "categoria": "basica",
+      "inicio": 10,
+      "custo": "Sem custo"
+    },
+    {
+      "id": "zetsu",
+      "nome": "Zetsu",
+      "categoria": "basica",
+      "inicio": 10,
+      "custo": "Sem custo"
+    },
+    {
+      "id": "ren",
+      "nome": "Ren",
+      "categoria": "basica",
+      "inicio": 10,
+      "custo": ""
+    },
+    {
+      "id": "gyo",
+      "nome": "Gyo",
+      "categoria": "avancada",
+      "inicio": 5,
+      "custo": "1 PA por turno"
+    },
+    {
+      "id": "in",
+      "nome": "In",
+      "categoria": "avancada",
+      "inicio": 5,
+      "custo": "1 PA por turno"
+    },
+    {
+      "id": "en",
+      "nome": "En",
+      "categoria": "avancada",
+      "inicio": 5,
+      "custo": "2 PA por turno"
+    },
+    {
+      "id": "shu",
+      "nome": "Shu",
+      "categoria": "avancada",
+      "inicio": 5,
+      "custo": "1 PA por objeto por turno"
+    },
+    {
+      "id": "ko",
+      "nome": "Ko",
+      "categoria": "avancada",
+      "inicio": 5,
+      "custo": "todo o Fluxo"
+    },
+    {
+      "id": "ken",
+      "nome": "Ken",
+      "categoria": "avancada",
+      "inicio": 5,
+      "custo": "via Fluxo"
+    },
+    {
+      "id": "ryu",
+      "nome": "Ryu",
+      "categoria": "avancada",
+      "inicio": 5,
+      "custo": "teste por turno"
+    }
+  ],
+  "origens": [
+    {
+      "id": "lutador_de_arena",
+      "nome": "Lutador de Arena",
+      "pericias": [
+        "luta",
+        "esquiva",
+        "atletismo",
+        "presenca",
+        "intimidacao",
+        "percepcao",
+        "medicina",
+        "intuicao"
+      ]
+    },
+    {
+      "id": "cacador_de_recompensas",
+      "nome": "Caçador de Recompensas",
+      "pericias": [
+        "rastreamento",
+        "investigacao",
+        "furtividade",
+        "arremesso",
+        "intuicao",
+        "percepcao",
+        "submundo",
+        "enganacao"
+      ]
+    },
+    {
+      "id": "explorador",
+      "nome": "Explorador",
+      "pericias": [
+        "sobrevivencia",
+        "atletismo",
+        "fauna_e_flora",
+        "historia_e_arqueologia",
+        "rastreamento",
+        "pilotagem",
+        "percepcao",
+        "idiomas_outras"
+      ]
+    },
+    {
+      "id": "mafioso",
+      "nome": "Mafioso",
+      "pericias": [
+        "submundo",
+        "intimidacao",
+        "negociacao",
+        "enganacao",
+        "armas_de_fogo",
+        "intuicao",
+        "persuasao",
+        "armas_brancas"
+      ]
+    },
+    {
+      "id": "cientista_ou_medico",
+      "nome": "Cientista ou Médico",
+      "pericias": [
+        "medicina",
+        "ciencias",
+        "documentacao",
+        "investigacao",
+        "tecnologia",
+        "fauna_e_flora",
+        "percepcao",
+        "persuasao"
+      ]
+    },
+    {
+      "id": "ladrao",
+      "nome": "Ladrão",
+      "pericias": [
+        "prestidigitacao",
+        "furtividade",
+        "agilidade",
+        "armas_brancas",
+        "enganacao",
+        "tecnologia",
+        "percepcao",
+        "submundo"
+      ]
+    },
+    {
+      "id": "hacker",
+      "nome": "Hacker",
+      "pericias": [
+        "tecnologia",
+        "investigacao",
+        "enganacao",
+        "ciencias",
+        "negociacao",
+        "percepcao",
+        "submundo",
+        "idiomas_outras"
+      ]
+    },
+    {
+      "id": "faz_tudo",
+      "nome": "Faz tudo",
+      "pericias": [
+        "atletismo",
+        "percepcao",
+        "intuicao",
+        "tecnologia",
+        "documentacao",
+        "gastronomia",
+        "pilotagem",
+        "medicina"
+      ]
+    }
+  ],
+  "categorias_nen": [
+    {
+      "id": "intensificacao",
+      "nome": "Intensificação"
+    },
+    {
+      "id": "transmutacao",
+      "nome": "Transmutação"
+    },
+    {
+      "id": "conjuracao",
+      "nome": "Conjuração"
+    },
+    {
+      "id": "especializacao",
+      "nome": "Especialização"
+    },
+    {
+      "id": "manipulacao",
+      "nome": "Manipulação"
+    },
+    {
+      "id": "emissao",
+      "nome": "Emissão"
+    }
+  ],
+  "afinidade": {
+    "por_distancia": [
+      100,
+      80,
+      60,
+      40
+    ],
+    "exclusivas": [
+      {
+        "categoria_id": "especializacao",
+        "tipos_permitidos": [
+          "especialista"
+        ],
+        "valor_para_outros": 0
+      }
+    ]
+  },
+  "tipos_nen": [
+    {
+      "id": "intensificador",
+      "nome": "Intensificador",
+      "categoria_id": "intensificacao",
+      "mao_natural": "pressao",
+      "estilo": {
+        "nome": "Esmagar",
+        "efeito": "os pontos de Aura em Ataque valem +3 cada em vez de +2; se vencer o janken nessas condições e acertar um golpe, pode destruir uma condição de cena"
+      }
+    },
+    {
+      "id": "emissor",
+      "nome": "Emissor",
+      "categoria_id": "emissao",
+      "mao_natural": "pressao",
+      "estilo": {
+        "nome": "Alcance",
+        "efeito": "a Pressão dele não exige alcance — a aura atravessa a cena; se vencer o Janken, também reposiciona o alvo ou a si mesmo"
+      }
+    },
+    {
+      "id": "transmutador",
+      "nome": "Transmutador",
+      "categoria_id": "transmutacao",
+      "mao_natural": "leitura",
+      "estilo": {
+        "nome": "Truque",
+        "efeito": "a aura dele fica ilegível na troca: não responde pergunta de Leitura e, mesmo perdendo o Janken, declara só o total do Fluxo, não a divisão"
+      }
+    },
+    {
+      "id": "especialista",
+      "nome": "Especialista",
+      "categoria_id": "especializacao",
+      "mao_natural": "leitura",
+      "estilo": {
+        "nome": "Exceção",
+        "efeito": "uma quebra de regra do Janken definida na criação com o mestre (ex.: mostrar a mão depois de todos 1x por cena)"
+      }
+    },
+    {
+      "id": "manipulador",
+      "nome": "Manipulador",
+      "categoria_id": "manipulacao",
+      "mao_natural": "trama",
+      "estilo": {
+        "nome": "Domínio",
+        "efeito": "cria, altera ou ativa uma condição de cena a seu favor nesta troca; depende da narração e do ambiente"
+      }
+    },
+    {
+      "id": "conjurador",
+      "nome": "Conjurador",
+      "categoria_id": "conjuracao",
+      "mao_natural": "trama",
+      "estilo": {
+        "nome": "Ferramenta",
+        "efeito": "o efeito ou alguma habilidade do objeto conjurado entra com custo de -2 PA (mínimo de 1 PA) nesta troca"
+      }
+    }
+  ],
+  "janken": {
+    "abordagens": [
+      {
+        "id": "pressao",
+        "nome": "Pressão",
+        "descricao": "avançar, forçar, não dar tempo",
+        "vence": "leitura"
+      },
+      {
+        "id": "leitura",
+        "nome": "Leitura",
+        "descricao": "observar, esperar a brecha, contra-atacar",
+        "vence": "trama"
+      },
+      {
+        "id": "trama",
+        "nome": "Trama",
+        "descricao": "usar o ambiente, enganar, armar, ativar Hatsu",
+        "vence": "pressao"
+      }
+    ]
+  },
+  "estados": [
+    {
+      "id": "agarrado",
+      "nome": "Agarrado",
+      "o_que_e": "Alguém está segurando você",
+      "em_regra": "Não se move; 1 dado de penalidade no que for físico",
+      "como_sai": "1 ação e um teste de Força ou Agilidade oposto à Força de quem segura"
+    },
+    {
+      "id": "segurando",
+      "nome": "Segurando",
+      "o_que_e": "Você está prendendo alguém",
+      "em_regra": "Move metade de seu deslocamento carregando o segurado",
+      "como_sai": "Largar, de graça, a qualquer momento"
+    },
+    {
+      "id": "imovel",
+      "nome": "Imóvel",
+      "o_que_e": "Preso ao lugar: amarrado, sob peso, pé preso. Os braços funcionam",
+      "em_regra": "Esquiva com 1 dado de penalidade e não pode realizar ação de movimento",
+      "como_sai": "1 ação e o teste que a prisão pedir: Força para arrebentar, Agilidade para escorregar, Prestidigitação para o nó"
+    },
+    {
+      "id": "caido",
+      "nome": "Caído",
+      "o_que_e": "No chão",
+      "em_regra": "Seu ataque corpo a corpo é com 1 dado de penalidade; quem ataca você de perto rola com 1 dado de bônus",
+      "como_sai": "Levantar custa 1 ação"
+    },
+    {
+      "id": "atordoado",
+      "nome": "Atordoado",
+      "o_que_e": "O mundo saiu do lugar",
+      "em_regra": "1 ação a menos na próxima troca",
+      "como_sai": "Sozinho, no fim da troca seguinte (acumula até 3 em uma única rodada)"
+    },
+    {
+      "id": "paralisado",
+      "nome": "Paralisado",
+      "o_que_e": "Seu corpo não responde direito",
+      "em_regra": "Perde todas as ações",
+      "como_sai": "Pela causa; na dúvida, um teste de Vigor ou Vontade por troca"
+    },
+    {
+      "id": "cego",
+      "nome": "Cego",
+      "o_que_e": "Não enxerga",
+      "em_regra": "O que depender da visão é feito com 2 dados de penalidade",
+      "como_sai": "1 ação limpando os olhos, ou quando a causa passa"
+    },
+    {
+      "id": "exposto",
+      "nome": "Exposto",
+      "o_que_e": "Perdeu a guarda",
+      "em_regra": "O próximo ataque contra você nesta troca rola com 1 dado de bônus",
+      "como_sai": "No fim da troca"
+    },
+    {
+      "id": "sangrando",
+      "nome": "Sangrando",
+      "o_que_e": "Ferimento aberto",
+      "em_regra": "Perde 1d4 de Vida no começo de cada troca",
+      "como_sai": "1 ação e um teste de Medicina"
+    },
+    {
+      "id": "envenenado",
+      "nome": "Envenenado",
+      "o_que_e": "Veneno, gás, toxina de criatura",
+      "em_regra": "1 dado de penalidade no que for físico, e 1d4 de Vida por troca",
+      "como_sai": "Um teste de Vigor por troca, e o primeiro sucesso encerra. Antídoto ou Medicina encerram na hora"
+    },
+    {
+      "id": "apavorado",
+      "nome": "Apavorado",
+      "o_que_e": "A Vontade cedeu: medo, intimidação, pressão de aura",
+      "em_regra": "1 dado de penalidade perto ou diretamente contra a fonte do estado",
+      "como_sai": "1 ação e um teste de Vontade, ou sair de perto"
+    },
+    {
+      "id": "aura_esgotada",
+      "nome": "Aura esgotada",
+      "o_que_e": "PA a zero",
+      "em_regra": "Sem Ten, Ren nem Hatsu",
+      "como_sai": "Ren/10 por troca parado em Zetsu, ou 1 hora de descanso"
+    },
+    {
+      "id": "morrendo",
+      "nome": "Morrendo",
+      "o_que_e": "Vida a zero",
+      "em_regra": "Inconsciente; teste de Vigor por turno",
+      "como_sai": "Medicina estabiliza"
+    }
+  ],
+  "condicoes_cena": [
+    {
+      "id": "campo_aberto",
+      "nome": "Campo aberto, sem cobertura",
+      "o_que_muda": "Armas de Fogo e Arremesso com 1 dado de bônus; Furtividade só com Zetsu ou escuridão",
+      "quando_falha": "Atravessar sob fogo pede Atletismo, e quem falha fica Exposto"
+    },
+    {
+      "id": "espaco_apertado",
+      "nome": "Espaço apertado (corredor, elevador, escada)",
+      "o_que_muda": "Luta com 1 dado de bônus; Esquiva e arma longa com 1 de penalidade; ninguém flanqueia nem cerca",
+      "quando_falha": "Quem perde o pé fica Caído e tranca a passagem"
+    },
+    {
+      "id": "terreno_cheio_de_objetos",
+      "nome": "Terreno cheio de objetos (floresta, depósito, ruína)",
+      "o_que_muda": "1 ação para se encaixar numa cobertura: quem atira em você rola com 1 dado de penalidade enquanto você ficar nela; Furtividade com 1 de bônus",
+      "quando_falha": "Correr pelo meio pede Agilidade, e quem falha fica Caído"
+    },
+    {
+      "id": "territorio_preparado_por_um_dos_lados",
+      "nome": "Território preparado por um dos lados",
+      "o_que_muda": "Quem preparou rola Furtividade, Percepção e Atletismo com 1 dado de bônus ali dentro",
+      "quando_falha": "O outro lado gasta 1 ação e um teste de Investigação por armadilha que queira achar antes"
+    },
+    {
+      "id": "escuridao_ou_fumaca",
+      "nome": "Escuridão ou fumaça",
+      "o_que_muda": "Tudo que depende de ver com 1 dado de penalidade, 2 no breu; Furtividade com 1 de bônus; En atravessa, Gyo não",
+      "quando_falha": "Perder o alvo de vista: achar de novo custa 1 ação"
+    },
+    {
+      "id": "multidao",
+      "nome": "Multidão",
+      "o_que_muda": "Furtividade e Enganação com 1 de bônus; tiro e efeito de área pegam civis",
+      "quando_falha": "A falha de 96–100 acerta um civil"
+    },
+    {
+      "id": "chao_ruim",
+      "nome": "Chão ruim (lama, gelo, escombro, água na canela)",
+      "o_que_muda": "Mover custa 2 ações, ou 1 ação e um teste de Atletismo; Agilidade e Esquiva com 1 de penalidade",
+      "quando_falha": "Falhou, fica Caído"
+    },
+    {
+      "id": "altura",
+      "nome": "Altura (telhado, andaime, viga)",
+      "o_que_muda": "Esquiva com 1 de penalidade, porque recuar é cair",
+      "quando_falha": "Quem fica Caído ou é empurrado rola Agilidade ou cai: 1d6 por 3 metros"
+    }
+  ],
+  "habilidades": [
+    {
+      "id": "sequencia_fechada",
+      "nome": "Sequência fechada",
+      "categoria": "Combate",
+      "requisitos": [
+        {
+          "pericia_id": "luta",
+          "minimo": 60
+        }
+      ],
+      "custo": "1 PE",
+      "efeito": "Seu segundo e terceiro ataques na mesma troca somam mais 1 dado de penalidade à defesa do alvo, até o limite de 2."
+    },
+    {
+      "id": "golpe_de_abertura",
+      "nome": "Golpe de abertura",
+      "categoria": "Combate",
+      "requisitos": [
+        {
+          "pericia_id": "luta",
+          "minimo": 50
+        },
+        {
+          "pericia_id": "percepcao",
+          "minimo": 50
+        }
+      ],
+      "custo": "1 PE",
+      "efeito": "Contra alvo que ainda não agiu na cena, seu primeiro ataque rola com 1 dado de bônus e soma 1d4 ao dano."
+    },
+    {
+      "id": "quebra_guarda",
+      "nome": "Quebra-guarda",
+      "categoria": "Combate",
+      "requisitos": [
+        {
+          "pericia_id": "forca",
+          "minimo": 60
+        }
+      ],
+      "custo": "2 PE",
+      "efeito": "Se o golpe acertar, o alvo fica Exposto."
+    },
+    {
+      "id": "golpe_no_ponto_certo",
+      "nome": "Golpe no ponto certo",
+      "categoria": "Combate",
+      "requisitos": [
+        {
+          "pericia_id": "luta",
+          "minimo": 50
+        },
+        {
+          "pericia_id": "medicina",
+          "minimo": 40
+        }
+      ],
+      "custo": "2 PE após acertar um golpe",
+      "efeito": "O alvo rola Vigor e fica Atordoado 2 em uma Falha e fica Atordoado em um sucesso Normal ou Difícil, não acontecendo nada em um Sucesso Extremo."
+    },
+    {
+      "id": "rasteira",
+      "nome": "Rasteira",
+      "categoria": "Combate",
+      "requisitos": [
+        {
+          "pericia_id": "luta",
+          "minimo": 50
+        }
+      ],
+      "custo": "1 PE",
+      "efeito": "Acertando, o alvo fica Caído em vez de levar dano."
+    },
+    {
+      "id": "corte_profundo",
+      "nome": "Corte profundo",
+      "categoria": "Combate",
+      "requisitos": [
+        {
+          "pericia_id": "armas_brancas",
+          "minimo": 55
+        }
+      ],
+      "custo": "1 PE",
+      "efeito": "Num acerto Difícil ou melhor, o alvo fica Sangrando."
+    },
+    {
+      "id": "tiro_medido",
+      "nome": "Tiro medido",
+      "categoria": "Combate",
+      "requisitos": [
+        {
+          "pericia_id": "armas_de_fogo",
+          "minimo": 55
+        }
+      ],
+      "custo": "1 ação",
+      "efeito": "Gaste uma ação mirando. O próximo tiro nesta troca rola com 1 dado de bônus e ignora cobertura parcial."
+    },
+    {
+      "id": "salva_de_arremessos",
+      "nome": "Salva de arremessos",
+      "categoria": "Combate",
+      "requisitos": [
+        {
+          "pericia_id": "arremesso",
+          "minimo": 60
+        }
+      ],
+      "custo": "1 PE",
+      "efeito": "Arremesse até três objetos pequenos com uma ação só, um teste por alvo, com 1 dado de penalidade se forem alvos diferentes."
+    },
+    {
+      "id": "investida",
+      "nome": "Investida",
+      "categoria": "Combate",
+      "requisitos": [
+        {
+          "pericia_id": "atletismo",
+          "minimo": 50
+        },
+        {
+          "pericia_id": "forca",
+          "minimo": 50
+        }
+      ],
+      "custo": "3 PE",
+      "efeito": "Avance e ataque com uma ação só. Acertando, o alvo fica Caído e você toma o lugar dele."
+    },
+    {
+      "id": "luta_suja",
+      "nome": "Luta suja",
+      "categoria": "Combate",
+      "requisitos": [
+        {
+          "pericia_id": "luta",
+          "minimo": 40
+        },
+        {
+          "pericia_id": "enganacao",
+          "minimo": 40
+        }
+      ],
+      "custo": "2 PE e 1 ação",
+      "efeito": "Areia, cusparada ou tapa na cara: o alvo rola Percepção ou fica Cego até o fim do turno. Uma vez por oponente."
+    },
+    {
+      "id": "encaixar_o_golpe",
+      "nome": "Encaixar o golpe",
+      "categoria": "Defesa",
+      "requisitos": [
+        {
+          "pericia_id": "vigor",
+          "minimo": 60
+        }
+      ],
+      "custo": "4 PE",
+      "efeito": "Depois de ver o dano de um golpe que acertou você, corte-o pela metade. Uma vez por turno."
+    },
+    {
+      "id": "leitura_de_guarda",
+      "nome": "Leitura de guarda",
+      "categoria": "Defesa",
+      "requisitos": [
+        {
+          "pericia_id": "intuicao",
+          "minimo": 55
+        }
+      ],
+      "custo": "4 PE",
+      "efeito": "Perdendo o Janken, uma vez por turno, você pode gastar essa habilidade para anular o dado bônus do oponente caso ele te ataque."
+    },
+    {
+      "id": "pe_firme",
+      "nome": "Pé firme",
+      "categoria": "Defesa",
+      "requisitos": [
+        {
+          "pericia_id": "atletismo",
+          "minimo": 55
+        }
+      ],
+      "custo": "Passiva",
+      "efeito": "Você não fica Caído facilmente, só por queda de verdade, qualquer teste para resistir a derrubada é feito com vantagem."
+    },
+    {
+      "id": "segundo_folego",
+      "nome": "Segundo fôlego",
+      "categoria": "Defesa",
+      "requisitos": [
+        {
+          "pericia_id": "vigor",
+          "minimo": 70
+        }
+      ],
+      "custo": "2 PE",
+      "efeito": "Terminando uma troca sem atacar, recupere 1d6 mais Vigor/10 de Vida. Uma vez por cena."
+    },
+    {
+      "id": "parkour",
+      "nome": "Parkour",
+      "categoria": "Movimento",
+      "requisitos": [
+        {
+          "pericia_id": "agilidade",
+          "minimo": 55
+        }
+      ],
+      "custo": "3 PE",
+      "efeito": "Telhado, andaime e parede viram caminho: mover-se por eles não pede teste nem gasta ação a mais."
+    },
+    {
+      "id": "queda_controlada",
+      "nome": "Queda controlada",
+      "categoria": "Movimento",
+      "requisitos": [
+        {
+          "pericia_id": "agilidade",
+          "minimo": 50
+        }
+      ],
+      "custo": "2 PE",
+      "efeito": "Ignore o dano de quedas de até dez metros, caia de pé e não fique Caído."
+    },
+    {
+      "id": "escapista",
+      "nome": "Escapista",
+      "categoria": "Movimento",
+      "requisitos": [
+        {
+          "pericia_id": "agilidade",
+          "minimo": 55
+        }
+      ],
+      "custo": "2 PE",
+      "efeito": "Saia de Agarrado ou Imóvel sem gastar ação. Uma vez por turno."
+    },
+    {
+      "id": "arrancada",
+      "nome": "Arrancada",
+      "categoria": "Movimento",
+      "requisitos": [
+        {
+          "pericia_id": "atletismo",
+          "minimo": 60
+        }
+      ],
+      "custo": "3 PE",
+      "efeito": "Numa perseguição, vença uma troca sem rolar. Uma vez por cena."
+    },
+    {
+      "id": "sombra",
+      "nome": "Sombra",
+      "categoria": "Furtividade",
+      "requisitos": [
+        {
+          "pericia_id": "furtividade",
+          "minimo": 60
+        }
+      ],
+      "custo": "1 PE",
+      "efeito": "Seguir alguém em multidão ou escuridão não pede teste. Só não conta se o alvo procurar por você de propósito. Caso queria, pode usar essa habilidade repetidamente em uma mesma cena dentro das condições da habilidade."
+    },
+    {
+      "id": "maos_leves",
+      "nome": "Mãos leves",
+      "categoria": "Furtividade",
+      "requisitos": [
+        {
+          "pericia_id": "prestidigitacao",
+          "minimo": 60
+        }
+      ],
+      "custo": "1 PE",
+      "efeito": "Tire ou plante um objeto pequeno em alguém com Prestidigitação contra a Percepção do alvo, sem gastar ação."
+    },
+    {
+      "id": "entrada_limpa",
+      "nome": "Entrada limpa",
+      "categoria": "Furtividade",
+      "requisitos": [
+        {
+          "pericia_id": "prestidigitacao",
+          "minimo": 50
+        },
+        {
+          "pericia_id": "tecnologia",
+          "minimo": 50
+        }
+      ],
+      "custo": "2 PE",
+      "efeito": "Fechaduras comuns abrem sem teste. As eletrônicas rolam Tecnologia com 1 dado de bônus."
+    },
+    {
+      "id": "emboscada_preparada",
+      "nome": "Emboscada preparada",
+      "categoria": "Furtividade",
+      "requisitos": [
+        {
+          "pericia_id": "furtividade",
+          "minimo": 50
+        },
+        {
+          "pericia_id": "intuicao",
+          "minimo": 40
+        }
+      ],
+      "custo": "3 PE",
+      "efeito": "Na primeira troca de uma emboscada montada por você, pode realizar um ataque extra sem gastar ação."
+    },
+    {
+      "id": "peso_do_nome",
+      "nome": "Peso do nome",
+      "categoria": "Social",
+      "requisitos": [
+        {
+          "pericia_id": "intimidacao",
+          "minimo": 60
+        }
+      ],
+      "custo": "2 PE",
+      "efeito": "Vencendo uma troca de Intimidação, o alvo fica Atordoado além de Apavorado. Contra civis vence sem rolar quando você tem vantagem clara de arma, número ou posição."
+    },
+    {
+      "id": "mentira_redonda",
+      "nome": "Mentira redonda",
+      "categoria": "Social",
+      "requisitos": [
+        {
+          "pericia_id": "enganacao",
+          "minimo": 60
+        }
+      ],
+      "custo": "1 PE",
+      "efeito": "Uma mentira sua é bem difícil de ser percebida. Rolagens feitas para sustentar uma mentira sua é realizado com vantagem."
+    },
+    {
+      "id": "preco_real",
+      "nome": "Preço real",
+      "categoria": "Social",
+      "requisitos": [
+        {
+          "pericia_id": "negociacao",
+          "minimo": 55
+        },
+        {
+          "pericia_id": "submundo",
+          "minimo": 40
+        }
+      ],
+      "custo": "1 ação",
+      "efeito": "Consegue analisar bem o alvo em uma negociação, pode fazer um teste de Intuição ou Percepção contra o alvo para saber o quão amigável ou solícito ele está."
+    },
+    {
+      "id": "nome_conhecido",
+      "nome": "Nome conhecido",
+      "categoria": "Social",
+      "requisitos": [
+        {
+          "pericia_id": "presenca",
+          "minimo": 50
+        },
+        {
+          "pericia_id": "submundo",
+          "minimo": 50
+        }
+      ],
+      "custo": "Passiva",
+      "efeito": "Você conhece gente em toda cidade grande. Uma vez por arco, o mestre lhe dá um contato com um favor pequeno a cobrar."
+    },
+    {
+      "id": "ler_a_sala",
+      "nome": "Ler a sala",
+      "categoria": "Social",
+      "requisitos": [
+        {
+          "pericia_id": "intuicao",
+          "minimo": 60
+        }
+      ],
+      "custo": "2 PE",
+      "efeito": "Ao entrar numa cena social, faça uma pergunta ao mestre sem rolar e sem gastar ação."
+    },
+    {
+      "id": "olho_treinado",
+      "nome": "Olho treinado",
+      "categoria": "Percepção",
+      "requisitos": [
+        {
+          "pericia_id": "percepcao",
+          "minimo": 60
+        }
+      ],
+      "custo": "Passiva",
+      "efeito": "Armadilha, câmera e vigia à vista que o jogador procura são apontados pelo mestre sem teste."
+    },
+    {
+      "id": "reconstituicao",
+      "nome": "Reconstituição",
+      "categoria": "Percepção",
+      "requisitos": [
+        {
+          "pericia_id": "investigacao",
+          "minimo": 60
+        }
+      ],
+      "custo": "3 PE",
+      "efeito": "Numa cena de crime ou de luta, descubra a ordem do que aconteceu e quantas pessoas estavam ali."
+    },
+    {
+      "id": "rastro_frio",
+      "nome": "Rastro frio",
+      "categoria": "Percepção",
+      "requisitos": [
+        {
+          "pericia_id": "rastreamento",
+          "minimo": 55
+        }
+      ],
+      "custo": "Passiva",
+      "efeito": "Qualquer teste de rastreamento a DT é diminuída em um Sucesso (não conta Falha para Normal)."
+    },
+    {
+      "id": "catalogo_de_bestas",
+      "nome": "Catálogo de bestas",
+      "categoria": "Conhecimento",
+      "requisitos": [
+        {
+          "pericia_id": "fauna_e_flora",
+          "minimo": 50
+        }
+      ],
+      "custo": "1 ação",
+      "efeito": "Identifique a criatura, o que ela come, do que ela foge e onde ela é frágil."
+    },
+    {
+      "id": "diagnostico_rapido",
+      "nome": "Diagnóstico rápido",
+      "categoria": "Conhecimento",
+      "requisitos": [
+        {
+          "pericia_id": "medicina",
+          "minimo": 50
+        }
+      ],
+      "custo": "2 PE",
+      "efeito": "Num corpo, a DT para saber a causa da morte, há quanto tempo foi e se o ferimento é de arma, de animal ou de aura é diminuída em um Sucesso (não conta Falha para Normal)."
+    },
+    {
+      "id": "primeiro_atendimento",
+      "nome": "Primeiro atendimento",
+      "categoria": "Conhecimento",
+      "requisitos": [
+        {
+          "pericia_id": "medicina",
+          "minimo": 55
+        }
+      ],
+      "custo": "1 ação + 2 PE",
+      "efeito": "Estabilize quem está Morrendo, tire o Sangrando e devolva 1d6 de Vida. Uma vez por pessoa por cena."
+    },
+    {
+      "id": "engenharia_reversa",
+      "nome": "Engenharia reversa",
+      "categoria": "Conhecimento",
+      "requisitos": [
+        {
+          "pericia_id": "tecnologia",
+          "minimo": 60
+        }
+      ],
+      "custo": "1 hora",
+      "efeito": "Testes para analisar abrindo um aparelho e entender o que ele faz, como se usa e como se quebra tem sua DT diminuída em um Sucesso (não conta Falha para Normal)."
+    },
+    {
+      "id": "mateiro",
+      "nome": "Mateiro",
+      "categoria": "Sobrevivência",
+      "requisitos": [
+        {
+          "pericia_id": "sobrevivencia",
+          "minimo": 55
+        }
+      ],
+      "custo": "Passiva",
+      "efeito": "Comida, água e abrigo no mato (se existirem) para si mesmo saem sem teste, além de não sofrer penalidade por dormir mal."
+    },
+    {
+      "id": "cozinha_de_campo",
+      "nome": "Cozinha de campo",
+      "categoria": "Sobrevivência",
+      "requisitos": [
+        {
+          "pericia_id": "gastronomia",
+          "minimo": 50
+        }
+      ],
+      "custo": "1 hora",
+      "efeito": "Uma refeição bem feita devolve 1d4 de PE a quem comer. Uma vez por dia."
+    },
+    {
+      "id": "mapa_na_cabeca",
+      "nome": "Mapa na cabeça",
+      "categoria": "Sobrevivência",
+      "requisitos": [
+        {
+          "pericia_id": "cartografia",
+          "minimo": 55
+        }
+      ],
+      "custo": "Passiva",
+      "efeito": "Você não se perde e sabe a rota mais curta de qualquer caminho que já tenha feito uma vez."
+    },
+    {
+      "id": "piloto_nato",
+      "nome": "Piloto nato",
+      "categoria": "Sobrevivência",
+      "requisitos": [
+        {
+          "pericia_id": "pilotagem",
+          "minimo": 60
+        }
+      ],
+      "custo": "1 PE",
+      "efeito": "Em perseguição de veículo, ignore uma condição de cena desfavorável."
+    },
+    {
+      "id": "ouvido_para_linguas",
+      "nome": "Ouvido para línguas",
+      "categoria": "Sobrevivência",
+      "requisitos": [
+        {
+          "pericia_id": "idiomas_outras",
+          "minimo": 40
+        }
+      ],
+      "custo": "Passiva",
+      "efeito": "Você se vira em qualquer língua no básico: comprar, pedir informação, ameaçar e pedir ajuda, sem teste."
+    },
+    {
+      "id": "tendencia_falsa",
+      "nome": "Tendência falsa",
+      "categoria": "Janken",
+      "requisitos": [
+        {
+          "pericia_id": "enganacao",
+          "minimo": 60
+        }
+      ],
+      "custo": "1 PE",
+      "efeito": "Anuncie em voz alta a mão que vai jogar. Mostrando outra, o oponente rola aquela troca com 1 dado de penalidade. Uma vez por cena."
+    },
+    {
+      "id": "mao_firme",
+      "nome": "Mão firme",
+      "categoria": "Janken",
+      "requisitos": [
+        {
+          "pericia_id": "vontade",
+          "minimo": 55
+        }
+      ],
+      "custo": "Passiva",
+      "efeito": "Você ganha os empates de Janken enquanto estiver com menos da metade da Vida."
+    },
+    {
+      "id": "jogo_de_cintura",
+      "nome": "Jogo de cintura",
+      "categoria": "Janken",
+      "requisitos": [
+        {
+          "pericia_id": "agilidade",
+          "minimo": 60
+        }
+      ],
+      "custo": "2 PE",
+      "efeito": "Uma vez por cena, trate uma derrota no Janken como empate."
+    },
+    {
+      "id": "canivete_suico",
+      "nome": "Canivete Suíço",
+      "categoria": "Janken",
+      "requisitos": [
+        {
+          "pericia_id": "intuicao",
+          "minimo": 55
+        }
+      ],
+      "custo": "3 PE",
+      "efeito": "Uma vez por cena, pode receber a habilidade de estilo do Janken jogando outra mão."
+    }
+  ],
+  "hatsu": {
+    "caracteristicas": [
+      {
+        "id": "reforcar",
+        "nome": "Reforçar",
+        "categoria_id": "intensificacao",
+        "descricao": "aumenta dano, resistência ou força do que a ação já faz."
+      },
+      {
+        "id": "acumular",
+        "nome": "Acumular",
+        "categoria_id": "intensificacao",
+        "descricao": "o efeito cresce a cada troca seguida em que a condição se mantém"
+      },
+      {
+        "id": "lancar",
+        "nome": "Lançar",
+        "categoria_id": "emissao",
+        "descricao": "a ação funciona à distância."
+      },
+      {
+        "id": "projetar",
+        "nome": "Projetar",
+        "categoria_id": "emissao",
+        "descricao": "a aura age sozinha, longe do corpo"
+      },
+      {
+        "id": "alterar",
+        "nome": "Alterar",
+        "categoria_id": "transmutacao",
+        "descricao": "dá uma propriedade à aura (elástica, cortante, elétrica, grudenta)."
+      },
+      {
+        "id": "adaptar",
+        "nome": "Adaptar",
+        "categoria_id": "transmutacao",
+        "descricao": "a aura muda conforme o alvo ou a situação"
+      },
+      {
+        "id": "materializar",
+        "nome": "Materializar",
+        "categoria_id": "conjuracao",
+        "descricao": "cria um objeto de aura."
+      },
+      {
+        "id": "vincular",
+        "nome": "Vincular",
+        "categoria_id": "conjuracao",
+        "descricao": "o objeto ou o alvo passa a seguir uma regra própria"
+      },
+      {
+        "id": "controlar",
+        "nome": "Controlar",
+        "categoria_id": "manipulacao",
+        "descricao": "impõe uma ação ou estado a um alvo."
+      },
+      {
+        "id": "marcar",
+        "nome": "Marcar",
+        "categoria_id": "manipulacao",
+        "descricao": "deixa um sinal no alvo que habilita outros efeitos"
+      },
+      {
+        "id": "excecao",
+        "nome": "Exceção",
+        "categoria_id": "especializacao",
+        "descricao": "efeito que não cabe nos outros tipos; só Especialista, definido com o mestre"
+      }
+    ],
+    "afinidade_custo": [
+      {
+        "afinidade": 100,
+        "permitido": true,
+        "acrescimo_pa": 0,
+        "grau_maximo": null
+      },
+      {
+        "afinidade": 80,
+        "permitido": true,
+        "acrescimo_pa": 1,
+        "grau_maximo": "forte"
+      },
+      {
+        "afinidade": 60,
+        "permitido": true,
+        "acrescimo_pa": 2,
+        "grau_maximo": "moderado"
+      },
+      {
+        "afinidade": 40,
+        "permitido": true,
+        "acrescimo_pa": 4,
+        "grau_maximo": "menor"
+      },
+      {
+        "afinidade": 0,
+        "permitido": false,
+        "acrescimo_pa": 0,
+        "grau_maximo": null
+      }
+    ],
+    "graus": [
+      {
+        "id": "menor",
+        "nome": "Menor",
+        "exemplos": "utilidade, sondagem, +1d6 de dano",
+        "custo_pa": 2
+      },
+      {
+        "id": "moderado",
+        "nome": "Moderado",
+        "exemplos": "+2d6 de dano, controle por 1 troca, proteção sólida",
+        "custo_pa": 4
+      },
+      {
+        "id": "forte",
+        "nome": "Forte",
+        "exemplos": "+3d6, controle prolongado, área",
+        "custo_pa": 8
+      },
+      {
+        "id": "extremo",
+        "nome": "Extremo",
+        "exemplos": "comando direto, anulação, efeito que ignora defesa",
+        "custo_pa": 15
+      }
+    ],
+    "condicoes": [
+      {
+        "id": "leve",
+        "nome": "Leve",
+        "exemplos": "gesto, palavra, material comum",
+        "reducao_pa": 1
+      },
+      {
+        "id": "moderada",
+        "nome": "Moderada",
+        "exemplos": "material específico, alvo em estado específico, se desfaz em certa situação",
+        "reducao_pa": 2
+      },
+      {
+        "id": "severa",
+        "nome": "Severa",
+        "exemplos": "só contra certo grupo, exige ritual, põe o usuário em risco",
+        "reducao_pa": 4
+      }
+    ],
+    "custo_minimo": 1
+  },
+  "dano_base": [
+    {
+      "id": "desarmado",
+      "nome": "desarmado",
+      "dado": "1d3",
+      "soma_bonus_dano": true
+    },
+    {
+      "id": "faca",
+      "nome": "faca",
+      "dado": "1d4",
+      "soma_bonus_dano": true
+    },
+    {
+      "id": "espada_ou_machado",
+      "nome": "espada ou machado",
+      "dado": "1d8",
+      "soma_bonus_dano": true
+    },
+    {
+      "id": "arremesso",
+      "nome": "arremesso",
+      "dado": "1d4",
+      "soma_bonus_dano": true
+    },
+    {
+      "id": "pistola",
+      "nome": "pistola",
+      "dado": "1d10",
+      "soma_bonus_dano": false
+    },
+    {
+      "id": "fuzil",
+      "nome": "fuzil",
+      "dado": "2d6",
+      "soma_bonus_dano": false
+    }
+  ],
+  "formulas": {
+    "atributos": [
+      {
+        "id": "vida",
+        "nome": "Vida (PV)",
+        "expressao": "50 + vigor/2 + forca/5",
+        "arredondamento": "baixo",
+        "se_zerar": "inconsciente e morrendo; teste de Vigor por turno",
+        "nota": ""
+      },
+      {
+        "id": "pe",
+        "nome": "Pontos de Esforço (PE)",
+        "expressao": "(presenca + atletismo)/5",
+        "arredondamento": "baixo",
+        "se_zerar": "—",
+        "nota": ""
+      },
+      {
+        "id": "aura",
+        "nome": "Aura (PA)",
+        "expressao": "desperto * (intuicao + ren)/2",
+        "arredondamento": "baixo",
+        "se_zerar": "aura esgotada: sem Ten, Ren ou Fluxo",
+        "nota": "não desperto = 0"
+      },
+      {
+        "id": "fluxo",
+        "nome": "Fluxo",
+        "expressao": "desperto * MAX(1; ren/10)",
+        "arredondamento": "baixo",
+        "se_zerar": "—",
+        "nota": "mínimo 1 para usuários"
+      },
+      {
+        "id": "rd_ten",
+        "nome": "RD do Ten",
+        "expressao": "ten/20",
+        "arredondamento": "baixo",
+        "se_zerar": "—",
+        "nota": "dobra contra ataques sem aura"
+      },
+      {
+        "id": "bonus_dano",
+        "nome": "Bônus de dano",
+        "expressao": "forca/10",
+        "arredondamento": "baixo",
+        "se_zerar": "",
+        "nota": ""
+      }
+    ],
+    "dificil": {
+      "expressao": "pericia/2",
+      "arredondamento": "baixo"
+    },
+    "extremo": {
+      "expressao": "pericia/5",
+      "arredondamento": "baixo"
+    }
+  },
+  "constantes": {},
+  "criacao": {
+    "pontos_pericia": 450,
+    "maximo_por_pericia": 75,
+    "maximo_aplica_a": "total",
+    "bonus_origem": 15,
+    "pontos_nen": 60,
+    "nen_so_basicas": true,
+    "maximo_por_tecnica": 60,
+    "tecnicas_avancadas": 0,
+    "habilidades_hatsu": 2,
+    "habilidades_gerais": null,
+    "nao_desperto_bonus_pericia": 100
+  }
+}

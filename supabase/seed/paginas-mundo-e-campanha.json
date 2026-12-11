@@ -1,0 +1,18 @@
+[
+  {
+    "slug": "o-mundo",
+    "titulo": "O mundo de Hunter x Hunter",
+    "seccao": "mundo",
+    "ordem": 1,
+    "publico": true,
+    "corpo": "## Um mundo parecido com o nosso\n\nHunter x Hunter se passa num mundo moderno: cidades grandes, trens, aviões, celulares, internet, governos, bancos e máfias. A diferença está nas bordas do mapa. Ainda existem florestas que ninguém atravessou, ruínas de povos esquecidos, feras que nenhum zoológico conhece e tesouros que valem mais que cidades inteiras.\n\nÉ nesse espaço, entre o que o mapa mostra e o que ele esconde, que trabalham os Hunters.\n\n## Os Hunters\n\nHunter é quem tem a licença da Associação Hunter. O exame acontece uma vez por ano, é perigoso e reprova quase todo mundo; há quem morra tentando. Por isso a licença vale tanto: abre áreas proibidas, arquivos restritos e serviços públicos, e vale uma fortuna no mercado negro. Quem perde a sua dificilmente tem outra.\n\nCada Hunter escolhe o que caçar: recompensas, criminosos, tesouros, ruínas, feras raras, curas, receitas. Os que se destacam ganham estrelas da Associação, e o nome deles abre portas sozinho.\n\n## O Nen\n\nTodo ser vivo solta aura, uma energia vital, sem perceber. O Nen é a arte de controlá-la. Quem desperta consegue proteger o corpo, sentir intenções, sumir da percepção dos outros e, com treino, criar uma habilidade só sua: o Hatsu.\n\nQuase ninguém sabe que o Nen existe. Ele é ensinado em segredo, de mestre para aprendiz, e a Associação exige que seus Hunters o dominem. A distância entre quem usa Nen e quem não usa é enorme: um golpe carregado de aura derruba quem só treinou o corpo.\n\nCada pessoa nasce com um tipo de Nen, e as habilidades próximas do próprio tipo saem melhor. Os tipos e as afinidades estão no hexágono da capa e no Sistema.\n\n## Onde o perigo mora\n\n- **Submundo:** máfias controlam leilões, apostas e contrabando nas grandes cidades, e pagam bem a quem resolve problemas sem fazer perguntas.\n- **Arenas:** lutadores sobem de andar em andar por dinheiro e fama. Na Arena Celestial, a mais famosa, os andares mais altos são só de quem usa Nen.\n- **Regiões selvagens:** florestas, montanhas, pântanos e desertos onde as feras mandam e o mapa acaba.\n- **Além do mapa:** o mundo conhecido é uma parte pequena do que existe. O que fica fora dele é proibido e quase lendário.\n\n## Quem são os personagens\n\nLutadores de arena, caçadores de recompensas, exploradores, mafiosos, cientistas e médicos, ladrões, hackers e gente que faz de tudo um pouco. Alguns já despertaram o Nen; outros nem sabem que ele existe."
+  },
+  {
+    "slug": "a-campanha",
+    "titulo": "A campanha",
+    "seccao": "campanha",
+    "ordem": 1,
+    "publico": false,
+    "corpo": ""
+  }
+]

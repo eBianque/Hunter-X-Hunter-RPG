@@ -1,0 +1,19 @@
+{
+  "provisorio": true,
+  "peso_base": 0.6,
+  "peso_origem": 2,
+  "passo": 5,
+  "niveis": [
+    { "id": "ameaca_1", "nome": "Ameaça 1", "pontos_pericia": 250, "maximo_por_pericia": 60, "pontos_nen": 30, "maximo_por_tecnica": 40, "tecnicas_avancadas": 0, "grau_hatsu": "menor" },
+    { "id": "ameaca_2", "nome": "Ameaça 2", "pontos_pericia": 450, "maximo_por_pericia": 75, "pontos_nen": 60, "maximo_por_tecnica": 60, "tecnicas_avancadas": 0, "grau_hatsu": "moderado" },
+    { "id": "ameaca_3", "nome": "Ameaça 3", "pontos_pericia": 650, "maximo_por_pericia": 85, "pontos_nen": 100, "maximo_por_tecnica": 70, "tecnicas_avancadas": 1, "grau_hatsu": "forte" },
+    { "id": "ameaca_4", "nome": "Ameaça 4", "pontos_pericia": 900, "maximo_por_pericia": 95, "pontos_nen": 150, "maximo_por_tecnica": 80, "tecnicas_avancadas": 2, "grau_hatsu": "extremo" }
+  ],
+  "focos": [
+    { "id": "luta", "nome": "Luta", "pesos": { "luta": 6, "esquiva": 4, "forca": 4, "vigor": 4, "agilidade": 3, "atletismo": 3, "armas_brancas": 2, "percepcao": 2, "vontade": 1, "ten": 3, "ren": 3, "zetsu": 1, "ko": 3, "ken": 3, "ryu": 2, "shu": 1 } },
+    { "id": "furtividade", "nome": "Furtividade", "pesos": { "furtividade": 6, "agilidade": 4, "prestidigitacao": 3, "percepcao": 3, "esquiva": 2, "enganacao": 2, "rastreamento": 2, "intuicao": 2, "arremesso": 1, "zetsu": 4, "ten": 1, "ren": 1, "in": 3, "gyo": 2, "en": 1 } },
+    { "id": "social", "nome": "Social", "pesos": { "persuasao": 5, "enganacao": 4, "presenca": 4, "negociacao": 4, "intuicao": 3, "intimidacao": 2, "submundo": 2, "documentacao": 1, "idiomas_outras": 1, "ten": 2, "ren": 1, "zetsu": 2, "gyo": 2, "in": 2 } },
+    { "id": "suporte", "nome": "Suporte", "pesos": { "medicina": 6, "percepcao": 3, "intuicao": 3, "tecnologia": 3, "documentacao": 2, "ciencias": 2, "vontade": 2, "sobrevivencia": 2, "fauna_e_flora": 1, "ten": 3, "ren": 2, "zetsu": 1, "gyo": 2, "en": 2 } },
+    { "id": "controle", "nome": "Controle", "pesos": { "vontade": 5, "intuicao": 4, "percepcao": 3, "intimidacao": 3, "presenca": 2, "enganacao": 2, "investigacao": 2, "armas_de_fogo": 1, "ren": 3, "ten": 2, "zetsu": 1, "en": 3, "gyo": 2, "shu": 2 } }
+  ]
+}
