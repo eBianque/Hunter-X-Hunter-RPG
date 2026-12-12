@@ -255,40 +255,27 @@ function Janken({ d, r }) {
   );
 }
 
-function Orcamento({ c, tipo }) {
+/** Contador de criação: só quanto a ficha gastou, sem total nem limite. */
+function ContadorDeCriacao({ c }) {
   return (
-    <div className="space-y-3 text-sm">
+    <div className="space-y-2 text-sm">
       <div className="grid grid-cols-2 gap-2">
         <div className="rounded-lg bg-superficie-2 px-3 py-2">
           <div className="text-suave">Perícias</div>
           <div className="tabular-nums">
-            <strong className={c.pericias.restam < 0 ? "text-pendente" : ""}>{c.pericias.gastos}</strong> / {c.pericias.total}
-            <span className="text-suave"> · restam {c.pericias.restam}</span>
+            <strong>{c.pericias.gastos}</strong> <span className="text-suave">pontos</span>
           </div>
         </div>
         <div className="rounded-lg bg-superficie-2 px-3 py-2">
           <div className="text-suave">Nen</div>
           <div className="tabular-nums">
-            <strong className={c.nen.restam < 0 ? "text-pendente" : ""}>{c.nen.gastos}</strong> / {c.nen.total}
-            <span className="text-suave"> · restam {c.nen.restam}</span>
+            <strong>{c.nen.gastos}</strong> <span className="text-suave">pontos</span>
           </div>
         </div>
       </div>
-      <p className="text-xs text-suave">
-        Hatsu {c.hatsu.criadas}/{c.hatsu.limite} · avançadas {c.avancadas.liberadas}/{c.avancadas.limite} · máx. {c.pericias.maximo} por perícia e {c.nen.maximo} por técnica
+      <p className="text-xs text-suave tabular-nums">
+        Hatsu {c.hatsu.criadas} · técnicas avançadas {c.avancadas.liberadas} · habilidades gerais {c.habilidades_gerais.escolhidas}
       </p>
-      {c.avisos.length > 0 ? (
-        <ul className="space-y-1">
-          {c.avisos.map((a, i) => (
-            <li key={i} className={`rounded-md px-2 py-1 ${c.bloqueia ? "bg-erro-fundo text-erro" : "bg-pendente/10 text-pendente"}`}>
-              {a.mensagem}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="text-salvo">Dentro do padrão de criação.</p>
-      )}
-      {tipo !== "jogador" && <p className="text-xs text-apagado">Informativo: para NPC e fera o orçamento nunca impede salvar.</p>}
     </div>
   );
 }
@@ -600,7 +587,7 @@ export function PaginaFicha({ id, tipo }) {
                   <strong className="tabular-nums"><Valor v={a.valor === null ? a : a.valor} /></strong>
                 </span>
               ))}
-              <span className="whitespace-nowrap text-suave">· perícias {c.pericias.gastos}/{c.pericias.total} · Nen {c.nen.gastos}/{c.nen.total}</span>
+              <span className="whitespace-nowrap text-suave">· perícias {c.pericias.gastos} · Nen {c.nen.gastos}</span>
             </div>
             <div className="hidden lg:ml-auto lg:block">
               <IndiceDaFolha mostrarHatsu={d.desperto} />
@@ -658,8 +645,8 @@ export function PaginaFicha({ id, tipo }) {
                   </dl>
                 )}
               </Painel>
-              <Painel titulo="Orçamento de criação">
-                <Orcamento c={c} tipo={f.tipo} />
+              <Painel titulo="Contador de criação">
+                <ContadorDeCriacao c={c} />
               </Painel>
               <Botao variante="perigo" className="w-full" onClick={() => setApagando(true)}>Excluir ficha</Botao>
             </aside>
@@ -867,4 +854,4 @@ export function Mesa({ ids }) {
   );
 }
 
-export { rotaFicha, nivelNome, Cabecalho, Orcamento, EXTRAS };
+export { rotaFicha, nivelNome, Cabecalho, ContadorDeCriacao, EXTRAS };

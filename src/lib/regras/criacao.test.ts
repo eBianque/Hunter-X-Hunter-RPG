@@ -4,66 +4,54 @@ import { ficha, rulesetV1 } from "./testes/apoio";
 
 const codigos = (r: ReturnType<typeof verificarCriacao>) => r.avisos.map((a) => a.codigo);
 
-describe("orçamento de criação", () => {
-  it("parâmetros do documento: 450 de perícia, 60 de Nen, 2 de Hatsu, 0 avançadas", () => {
+describe("contador de criação", () => {
+  it("ficha vazia: tudo zerado e nenhum aviso", () => {
     const r = verificarCriacao(ficha(), rulesetV1());
-    expect(r.pericias).toEqual({ total: 450, gastos: 0, restam: 450, maximo: 75 });
-    expect(r.nen).toEqual({ total: 60, gastos: 0, restam: 60, maximo: 60 });
-    expect(r.hatsu).toEqual({ limite: 2, criadas: 0 });
-    expect(r.avancadas).toEqual({ limite: 0, liberadas: 0 });
-    expect(r.habilidades_gerais.limite).toBeNull();
-    expect(r.avisos).toEqual([]);
-  });
-
-  it("não desperto ganha +100 pontos de perícia e fica com 0 de Nen", () => {
-    const r = verificarCriacao(ficha({ nao_desperto: true }), rulesetV1());
-    expect(r.pericias.total).toBe(550);
-    expect(r.nen.total).toBe(0);
-  });
-
-  it("NPC fora do padrão recebe avisos mas NUNCA é bloqueado", () => {
-    const f = ficha({
-      tipo: "npc",
-      pericias: { luta: 70, forca: 400 },
-      pericias_nen: { ren: 61, gyo: 4 },
-      hatsu: [{}, {}, {}],
+    expect(r).toEqual({
+      pericias: { gastos: 0 },
+      nen: { gastos: 0 },
+      avancadas: { liberadas: 0 },
+      hatsu: { criadas: 0 },
+      habilidades_gerais: { escolhidas: 0 },
+      avisos: [],
     });
-    const r = verificarCriacao(f, rulesetV1());
-    expect(codigos(r)).toEqual(
-      expect.arrayContaining([
-        "pericias_acima_do_orcamento",
-        "pericia_acima_do_maximo",
-        "nen_acima_do_orcamento",
-        "nen_em_avancada",
-        "tecnica_acima_do_maximo",
-        "avancadas_acima_do_limite",
-        "hatsu_acima_do_limite",
-      ]),
+  });
+
+  it("conta os pontos e as escolhas da ficha", () => {
+    const r = verificarCriacao(
+      ficha({
+        pericias: { luta: 30, esquiva: 25 },
+        pericias_nen: { ten: 10, ren: 5 },
+        habilidades: ["sequencia_fechada"],
+        hatsu: [{}],
+      }),
+      rulesetV1(),
     );
-    expect(r.bloqueia).toBe(false);
+    expect(r.pericias.gastos).toBe(55);
+    expect(r.nen.gastos).toBe(15);
+    expect(r.hatsu.criadas).toBe(1);
+    expect(r.habilidades_gerais.escolhidas).toBe(1);
   });
 
-  it("fera também nunca é bloqueada", () => {
-    const r = verificarCriacao(ficha({ tipo: "fera", pericias: { forca: 999 } }), rulesetV1());
-    expect(r.avisos.length).toBeGreaterThan(0);
-    expect(r.bloqueia).toBe(false);
-  });
-
-  it("a mesma ficha, como jogador, é bloqueada", () => {
-    const r = verificarCriacao(ficha({ tipo: "jogador", pericias: { forca: 999 } }), rulesetV1());
-    expect(r.bloqueia).toBe(true);
-  });
-
-  it("jogador dentro do orçamento não é bloqueado", () => {
-    const f = ficha({
-      tipo: "jogador",
-      origem_id: "lutador_de_arena",
-      pericias: { luta: 45, esquiva: 40, vigor: 50 },
-      pericias_nen: { ten: 20, ren: 20, zetsu: 20 },
-    });
-    const r = verificarCriacao(f, rulesetV1());
-    expect(r.avisos).toEqual([]);
-    expect(r.bloqueia).toBe(false);
+  it("não há orçamento: gastar além dos números de criação não gera aviso, nem em ficha de jogador", () => {
+    // 10 perícias de base 10 com 50 comprados = 500 pontos (o documento fala em 450),
+    // cada uma com total 60, abaixo do máximo de 75.
+    const pericias = Object.fromEntries(
+      ["forca", "agilidade", "vigor", "atletismo", "esquiva", "armas_brancas", "arremesso", "furtividade", "vontade", "intuicao"].map(
+        (id) => [id, 50],
+      ),
+    );
+    for (const tipo of ["npc", "fera", "jogador"] as const) {
+      const r = verificarCriacao(
+        ficha({ tipo, pericias, pericias_nen: { ten: 30, ren: 30, zetsu: 30 }, hatsu: [{}, {}, {}] }),
+        rulesetV1(),
+      );
+      expect(r.pericias.gastos).toBe(500);
+      expect(r.nen.gastos).toBe(90);
+      expect(r.hatsu.criadas).toBe(3);
+      expect(r.avisos).toEqual([]);
+      expect(r).not.toHaveProperty("bloqueia");
+    }
   });
 
   it("o máximo de 75 vale para o total (base + origem + comprados)", () => {
@@ -92,6 +80,11 @@ describe("orçamento de criação", () => {
     expect(codigos(acima)).toContain("tecnica_acima_do_maximo");
   });
 
+  it("pontos em técnica avançada recebem aviso (pontos de Nen só nas básicas)", () => {
+    const r = verificarCriacao(ficha({ pericias_nen: { gyo: 4 } }), rulesetV1());
+    expect(codigos(r)).toContain("nen_em_avancada");
+  });
+
   it("não desperto com Nen ou Hatsu na ficha recebe aviso", () => {
     const r = verificarCriacao(ficha({ nao_desperto: true, pericias_nen: { ten: 5 }, hatsu: [{}] }), rulesetV1());
     expect(codigos(r)).toEqual(expect.arrayContaining(["nen_em_nao_desperto", "hatsu_em_nao_desperto"]));
@@ -111,7 +104,7 @@ describe("orçamento de criação", () => {
         { codigo: "pontos_orfaos", mensagem: '10 ponto(s) guardados em "cartografia", que não está ativa no sistema.', alvo: "cartografia" },
       ]),
     );
-    // pontos órfãos continuam contando como gastos até serem resolvidos
+    // pontos órfãos continuam no contador até serem resolvidos
     expect(r.pericias.gastos).toBe(10);
   });
 });

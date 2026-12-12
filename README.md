@@ -112,7 +112,7 @@ Abra http://localhost:3000, clique em **Mestre** e entre com a conta do passo 3.
 ## Testes
 
 ```bash
-npm test          # motor de regras (fórmulas, derive, orçamento)
+npm test          # motor de regras (fórmulas, derive, contador de criação)
 npm run test:db   # aplica as migrações num Postgres descartável e testa a RLS
 TESTES=supabase/tests/seed.test.sql npm run test:db   # testa o seed (2 vezes seguidas)
 ```

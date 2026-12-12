@@ -113,12 +113,12 @@ with sync_playwright() as p:
     pg.goto(URL + "/gerador"); pg.locator("button:has-text('Gerar outro')").wait_for()
     pg.click("button:has-text('Ajustar e salvar')"); pg.wait_for_url("**/npcs/novo")
     pg.locator("#fi-nome").wait_for()
-    confere("gerador abre rascunho com pontos", int(pg.locator("main .sticky").inner_text().split("perícias ")[1].split("/")[0]) > 0, True)
+    confere("gerador abre rascunho com pontos", int(pg.locator("main .sticky").inner_text().split("perícias ")[1].split(" ")[0]) > 0, True)
 
     # ---------------- auditoria ----------------
     pg.goto(URL + "/auditoria"); pg.locator("main >> text=Mirela Tosh").first.wait_for()
     pg.locator("main table tbody input[type=checkbox]").first.check()
-    pg.click("button:has-text('Devolver')"); pg.click("[role=dialog] button:has-text('Confirmar')"); pg.wait_for_timeout(1200)
+    pg.click("button:has-text('Liberar pontos')"); pg.click("[role=dialog] button:has-text('Confirmar')"); pg.wait_for_timeout(1200)
     confere("órfão devolvido no banco", sql("select pericias ? 'jogos_e_apostas' from fichas where nome='Mirela Tosh'"), "f")
 
     # ---------------- editor do sistema: nova revisão ----------------

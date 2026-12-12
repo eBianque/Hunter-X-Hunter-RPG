@@ -1,25 +1,24 @@
 /**
- * Checagem do orçamento de criação. Função pura.
+ * Contador de criação. Função pura.
  *
- * Sempre calcula tudo, mas SÓ BLOQUEIA quando a ficha é de jogador.
- * Para NPC e fera é informativa: mostra o gasto e avisa o que está fora do
- * padrão, nunca impede salvar. NPC não precisa fechar orçamento.
+ * Conta o que a ficha gastou: pontos de perícia, pontos de Nen, técnicas
+ * avançadas liberadas, Hatsu e habilidades gerais. Não existe orçamento:
+ * nenhum total limita o gasto e nada impede salvar, para nenhum tipo de ficha.
+ *
+ * Os avisos apontam o que foge das regras (máximo por perícia ou técnica,
+ * requisito de habilidade, Nen em não desperto, ids que saíram do sistema).
+ * São só informativos e aparecem na auditoria.
  */
 import type { FichaRow } from "@/lib/db/tipos";
 import { derive, type Derivado, type FichaParaCalculo } from "./derive";
 import type { Ruleset } from "./ruleset";
 
 export type CodigoAviso =
-  | "pericias_acima_do_orcamento"
   | "pericia_acima_do_maximo"
-  | "nen_acima_do_orcamento"
   | "nen_em_avancada"
   | "tecnica_acima_do_maximo"
-  | "avancadas_acima_do_limite"
   | "nen_em_nao_desperto"
-  | "hatsu_acima_do_limite"
   | "hatsu_em_nao_desperto"
-  | "habilidades_acima_do_limite"
   | "habilidade_sem_requisito"
   | "habilidade_inexistente"
   | "pontos_orfaos"
@@ -31,14 +30,14 @@ export type Aviso = { codigo: CodigoAviso; mensagem: string; alvo?: string };
 export type FichaParaCriacao = FichaParaCalculo & Pick<FichaRow, "hatsu">;
 
 export type ResultadoCriacao = {
-  pericias: { total: number; gastos: number; restam: number; maximo: number };
-  nen: { total: number; gastos: number; restam: number; maximo: number };
-  avancadas: { limite: number; liberadas: number };
-  hatsu: { limite: number; criadas: number };
-  habilidades_gerais: { limite: number | null; escolhidas: number };
+  /** Pontos comprados em perícias (inclui órfãos até serem resolvidos). */
+  pericias: { gastos: number };
+  /** Pontos comprados em técnicas de Nen. */
+  nen: { gastos: number };
+  avancadas: { liberadas: number };
+  hatsu: { criadas: number };
+  habilidades_gerais: { escolhidas: number };
   avisos: Aviso[];
-  /** true só para ficha de jogador com algum aviso. */
-  bloqueia: boolean;
 };
 
 const soma = (m: Record<string, number>) => Object.values(m).reduce((a, b) => a + b, 0);
@@ -54,14 +53,7 @@ export function verificarCriacao(
     avisos.push({ codigo, mensagem, ...(alvo ? { alvo } : {}) });
 
   // --- perícias ---
-  const totalPericias = c.pontos_pericia + (derivado.desperto ? 0 : c.nao_desperto_bonus_pericia);
   const gastosPericias = soma(ficha.pericias ?? {}); // inclui órfãos até serem resolvidos
-  if (gastosPericias > totalPericias) {
-    aviso(
-      "pericias_acima_do_orcamento",
-      `Gastou ${gastosPericias} de ${totalPericias} pontos de perícia (${gastosPericias - totalPericias} a mais).`,
-    );
-  }
   for (const p of derivado.pericias) {
     const checado = c.maximo_aplica_a === "total" ? p.total : p.comprados;
     if (checado > c.maximo_por_pericia) {
@@ -74,16 +66,12 @@ export function verificarCriacao(
   }
 
   // --- Nen ---
-  const totalNen = derivado.desperto ? c.pontos_nen : 0;
   const gastosNen = soma(ficha.pericias_nen ?? {});
   const liberadas = derivado.tecnicas.filter((t) => t.categoria === "avancada" && t.liberada).length;
 
   if (!derivado.desperto && Object.keys(ficha.pericias_nen ?? {}).length > 0) {
     aviso("nen_em_nao_desperto", "Personagem não desperto não tem Nen, mas a ficha tem técnicas de Nen marcadas.");
   } else {
-    if (gastosNen > totalNen) {
-      aviso("nen_acima_do_orcamento", `Gastou ${gastosNen} de ${totalNen} pontos de Nen (${gastosNen - totalNen} a mais).`);
-    }
     if (c.nen_so_basicas) {
       for (const t of derivado.tecnicas) {
         if (t.categoria === "avancada" && t.comprados > 0) {
@@ -96,24 +84,16 @@ export function verificarCriacao(
         aviso("tecnica_acima_do_maximo", `${t.nome} está em ${t.valor}; o máximo é ${c.maximo_por_tecnica}.`, t.id);
       }
     }
-    if (liberadas > c.tecnicas_avancadas) {
-      aviso("avancadas_acima_do_limite", `${liberadas} técnica(s) avançada(s) liberada(s); o limite é ${c.tecnicas_avancadas}.`);
-    }
   }
 
   // --- Hatsu ---
   const criadas = (ficha.hatsu ?? []).length;
   if (!derivado.desperto && criadas > 0) {
     aviso("hatsu_em_nao_desperto", "Personagem não desperto não tem habilidades de Hatsu.");
-  } else if (criadas > c.habilidades_hatsu) {
-    aviso("hatsu_acima_do_limite", `${criadas} habilidades de Hatsu; o limite é ${c.habilidades_hatsu}.`);
   }
 
   // --- habilidades gerais ---
   const escolhidas = (ficha.habilidades ?? []).length;
-  if (c.habilidades_gerais !== null && escolhidas > c.habilidades_gerais) {
-    aviso("habilidades_acima_do_limite", `${escolhidas} habilidades gerais; o limite é ${c.habilidades_gerais}.`);
-  }
   for (const h of derivado.habilidades) {
     if (!h.cumpre) {
       const faltam = h.requisitos.filter((q) => !q.ok).map((q) => `${q.nome} ${q.minimo} (tem ${q.atual})`);
@@ -139,17 +119,11 @@ export function verificarCriacao(
   }
 
   return {
-    pericias: {
-      total: totalPericias,
-      gastos: gastosPericias,
-      restam: totalPericias - gastosPericias,
-      maximo: c.maximo_por_pericia,
-    },
-    nen: { total: totalNen, gastos: gastosNen, restam: totalNen - gastosNen, maximo: c.maximo_por_tecnica },
-    avancadas: { limite: c.tecnicas_avancadas, liberadas },
-    hatsu: { limite: c.habilidades_hatsu, criadas },
-    habilidades_gerais: { limite: c.habilidades_gerais, escolhidas },
+    pericias: { gastos: gastosPericias },
+    nen: { gastos: gastosNen },
+    avancadas: { liberadas },
+    hatsu: { criadas },
+    habilidades_gerais: { escolhidas },
     avisos,
-    bloqueia: ficha.tipo === "jogador" && avisos.length > 0,
   };
 }

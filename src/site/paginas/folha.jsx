@@ -40,7 +40,7 @@ export const EXTRAS = {
 
 export const SECOES_DA_FOLHA = [
   ["fl-info", "Informações"],
-  ["fl-orcamento", "Orçamento"],
+  ["fl-contador", "Contador"],
   ["fl-pericias", "Perícias"],
   ["fl-nen", "Nen"],
   ["fl-hatsu", "Hatsu"],
@@ -213,46 +213,26 @@ export function LinhaDeDano({ d, r }) {
 }
 
 // ---------------------------------------------------------------------------
-// Orçamento de criação
+// Contador de criação: só quanto a ficha gastou, sem total nem limite
 // ---------------------------------------------------------------------------
 
-export function OrcamentoDaFolha({ c, tipo }) {
-  const tile = (rotulo, gastos, total, extra, excedeu) => (
+export function ContadorDaFolha({ c }) {
+  const tile = (rotulo, valor, legenda) => (
     <div className="rounded-lg bg-superficie-2 px-3 py-2">
       <div className="text-xs text-suave">{rotulo}</div>
       <div className="mt-0.5 tabular-nums">
-        <strong className={`text-lg ${excedeu ? "text-pendente" : ""}`}>{gastos}</strong>
-        {total !== null && <span className="text-suave"> / {total}</span>}
+        <strong className="text-lg">{valor}</strong>
       </div>
-      {extra && <div className="text-xs text-apagado">{extra}</div>}
+      <div className="text-xs text-apagado">{legenda}</div>
     </div>
   );
-  const hg = c.habilidades_gerais;
   return (
-    <div className="space-y-3">
-      <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-5">
-        {tile("Pontos de perícia", c.pericias.gastos, c.pericias.total, `restam ${c.pericias.restam} · máx. ${c.pericias.maximo}/perícia`, c.pericias.restam < 0)}
-        {tile("Pontos de Nen", c.nen.gastos, c.nen.total, `restam ${c.nen.restam} · máx. ${c.nen.maximo}/técnica`, c.nen.restam < 0)}
-        {tile("Técnicas avançadas", c.avancadas.liberadas, c.avancadas.limite, "liberadas / limite", c.avancadas.liberadas > c.avancadas.limite)}
-        {tile("Habilidades de Hatsu", c.hatsu.criadas, c.hatsu.limite, "criadas / limite", c.hatsu.criadas > c.hatsu.limite)}
-        {tile("Habilidades gerais", hg.escolhidas, hg.limite, hg.limite === null ? "o mestre define o limite" : "escolhidas / limite", hg.limite !== null && hg.escolhidas > hg.limite)}
-      </div>
-      {c.avisos.length > 0 ? (
-        <ul className="grid gap-1 md:grid-cols-2">
-          {c.avisos.map((a, i) => (
-            <li key={i} className={`rounded-md px-2 py-1 text-sm ${c.bloqueia ? "bg-erro-fundo text-erro" : "bg-pendente/10 text-pendente"}`}>
-              {a.mensagem}
-            </li>
-          ))}
-        </ul>
-      ) : (
-        <p className="text-sm text-salvo">Verificação: OK, dentro do padrão de criação.</p>
-      )}
-      <p className="text-xs text-apagado">
-        {tipo === "jogador"
-          ? "Em ficha de jogador, qualquer aviso aqui impede salvar."
-          : "Informativo: para NPC e fera o orçamento nunca impede salvar."}
-      </p>
+    <div className="grid grid-cols-2 gap-2 md:grid-cols-3 xl:grid-cols-5">
+      {tile("Pontos de perícia", c.pericias.gastos, "gastos")}
+      {tile("Pontos de Nen", c.nen.gastos, "gastos")}
+      {tile("Técnicas avançadas", c.avancadas.liberadas, "liberadas")}
+      {tile("Habilidades de Hatsu", c.hatsu.criadas, "criadas")}
+      {tile("Habilidades gerais", c.habilidades_gerais.escolhidas, "escolhidas")}
     </div>
   );
 }
@@ -368,7 +348,7 @@ function FolhaPericias({ f, d, r, mudar }) {
           {d.orfaos.pericias.map((o) => (
             <div key={o.id} className="flex items-center gap-3 py-1 text-sm">
               <span className="mr-auto">{o.nome ?? o.id}: {o.pontos} ponto(s) guardados</span>
-              <Botao pequeno variante="fantasma" onClick={() => definir(o.id, 0)}>Devolver ao orçamento</Botao>
+              <Botao pequeno variante="fantasma" onClick={() => definir(o.id, 0)}>Liberar pontos</Botao>
             </div>
           ))}
         </div>
@@ -717,7 +697,6 @@ export function FolhaHabilidades({ f, d, r, mudar }) {
  * da planilha, para ver a disposição (não salva no banco).
  */
 export function FolhaFicha({ f, d, c, r, mudar, modo = "npc", atual, setAtual, notas }) {
-  const tipoOrcamento = modo === "modelo" ? "jogador" : f.tipo;
   return (
     <div className="space-y-5">
       <div className="grid gap-5 xl:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
@@ -738,8 +717,8 @@ export function FolhaFicha({ f, d, c, r, mudar, modo = "npc", atual, setAtual, n
         </Bloco>
       </div>
 
-      <Bloco id="fl-orcamento" titulo="Orçamento de criação">
-        <OrcamentoDaFolha c={c} tipo={tipoOrcamento} />
+      <Bloco id="fl-contador" titulo="Contador de criação">
+        <ContadorDaFolha c={c} />
       </Bloco>
 
       <Bloco
@@ -755,7 +734,7 @@ export function FolhaFicha({ f, d, c, r, mudar, modo = "npc", atual, setAtual, n
       </Bloco>
 
       {d.desperto && (
-        <Bloco id="fl-hatsu" titulo={modo === "modelo" ? "Hatsu · criado pelo mestre" : "Hatsu"} acoes={<Selo>{c.hatsu.criadas} / {c.hatsu.limite}</Selo>}>
+        <Bloco id="fl-hatsu" titulo={modo === "modelo" ? "Hatsu · criado pelo mestre" : "Hatsu"} acoes={<Selo>{c.hatsu.criadas}</Selo>}>
           <EditorHatsu f={f} r={r} mudar={mudar} />
         </Bloco>
       )}

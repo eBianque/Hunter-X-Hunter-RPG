@@ -115,8 +115,8 @@ export function ModeloFicha() {
               </span>
             ))}
           </span>
-          <span className={`whitespace-nowrap ${c.avisos.length ? "text-pendente" : "text-salvo"}`}>
-            {c.avisos.length ? `${c.avisos.length} aviso(s) no orçamento` : "Orçamento OK"}
+          <span className="whitespace-nowrap tabular-nums text-suave">
+            Pontos gastos: perícia <strong className="text-texto">{c.pericias.gastos}</strong> · Nen <strong className="text-texto">{c.nen.gastos}</strong>
           </span>
           <div className="hidden lg:ml-auto lg:block">
             <IndiceDaFolha mostrarHatsu={d.desperto} />

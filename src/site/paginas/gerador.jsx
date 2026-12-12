@@ -7,7 +7,7 @@ import { derive } from "@/lib/regras/derive";
 import { gerarNpc } from "@/lib/regras/gerador";
 import { rulesetAtivo, useLoja } from "../loja";
 import { Botao, Campo, Interruptor, Link, Painel, Selecao, Selo, Titulo, Vazio } from "../ui";
-import { Atributos, Cabecalho, Habilidades, Nen, Orcamento, Pericias, abrirRascunho } from "./fichas";
+import { Atributos, Cabecalho, ContadorDeCriacao, Habilidades, Nen, Pericias, abrirRascunho } from "./fichas";
 
 export function Gerador() {
   useLoja();
@@ -111,7 +111,7 @@ export function Gerador() {
                   <p className="mt-2 text-xs text-apagado">Nome e efeito ficam em branco: o Hatsu é seu para escrever.</p>
                 </Painel>
               )}
-              <Painel titulo="Orçamento de criação"><Orcamento c={c} tipo="npc" /></Painel>
+              <Painel titulo="Contador de criação"><ContadorDeCriacao c={c} /></Painel>
             </>
           )}
         </div>

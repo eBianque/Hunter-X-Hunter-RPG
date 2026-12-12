@@ -26,12 +26,11 @@ describe("gerador", () => {
     }
   });
 
-  it("no nível padrão (Ameaça 2) o NPC cabe na criação do documento", () => {
+  it("no nível padrão (Ameaça 2) o NPC gerado não fere nenhuma regra (máximos, requisitos)", () => {
     const r = rulesetComGerador();
     for (let semente = 1; semente <= 30; semente++) {
       const { ficha } = gerarNpc({ ...opcoes, semente }, r);
-      const avisos = verificarCriacao(ficha, r).avisos.filter((a) => a.codigo !== "habilidades_acima_do_limite");
-      expect(avisos).toEqual([]);
+      expect(verificarCriacao(ficha, r).avisos).toEqual([]);
     }
   });
 

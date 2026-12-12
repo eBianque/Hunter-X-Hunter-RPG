@@ -57,8 +57,10 @@ execute string como código.** Gramática: números, `+ - * / ( )`, variáveis
 - `derive.ts`: `derive(ficha, ruleset)`. Pura, determinística, não altera as
   entradas. Devolve perícias (todas as ativas, inclusive zeradas), técnicas,
   atributos, habilidades com requisitos conferidos e órfãos.
-- `criacao.ts`: `verificarCriacao()`. Calcula orçamento e avisos; `bloqueia`
-  só é true para `tipo = 'jogador'`.
+- `criacao.ts`: `verificarCriacao()`. É o **contador de criação**: conta pontos
+  de perícia e de Nen gastos, técnicas avançadas, Hatsu e habilidades gerais, e
+  junta os avisos das regras (máximo por perícia/técnica, requisito de
+  habilidade, Nen em não desperto, órfãos) para a auditoria. Não há orçamento.
 - `afinidade.ts`: afinidade pelo hexágono (regra do ruleset, não tabela fixa).
 - `supabase/seed/ruleset-v1.json`: ruleset inicial, extraído do documento de
   regras do mestre. É dado de seed e fixture de teste, não lista em componente.
@@ -75,12 +77,15 @@ Convenções do motor:
 - Técnica de Nen avançada está **liberada quando o id dela está em
   `fichas.pericias_nen`**, mesmo com 0 pontos (`{"gyo": 0}` = Gyo liberado, valor 5).
 - O bônus de "Idiomas" das origens vai para `idiomas_outras` (como na planilha).
-- Pontos órfãos contam como gastos no orçamento até serem resolvidos em `/auditoria`.
+- Pontos órfãos continuam no contador de pontos gastos até serem resolvidos em `/auditoria`.
 
 ## Regras do domínio que não são óbvias
 
-- O orçamento de criação é checado sempre, mas **só bloqueia quando
-  `tipo = 'jogador'`**. Para NPC e fera é informativo.
+- **Não existe orçamento de criação** (decisão do mestre). A ficha mostra só o
+  contador de pontos gastos; nenhum total limita o gasto e nada bloqueia salvar,
+  para nenhum tipo de ficha. Os números de `criacao` do ruleset continuam lá
+  como regra escrita (aparecem na página Sistema), e o máximo por perícia e por
+  técnica continua marcado na ficha e na auditoria, sem bloquear.
 - **Não crie ficha de jogador.** A política de RLS de jogador existe e está
   ativa, mas é inócua enquanto não houver ficha com `tipo = 'jogador'`.
 - Fera é `fichas.tipo = 'fera'`: mesmo ruleset, mesmo motor. O que é só dela

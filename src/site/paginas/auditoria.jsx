@@ -1,7 +1,8 @@
 "use client";
 
-// Auditoria: pontos órfãos (com ações em lote), fichas fora do padrão e
-// habilidades cujo requisito a ficha não cumpre mais.
+// Auditoria: pontos órfãos (com ações em lote), valores acima do máximo,
+// habilidades cujo requisito a ficha não cumpre mais e outros avisos das regras.
+// Tudo é informativo: nada aqui impede salvar.
 import { useMemo, useState } from "react";
 import { verificarCriacao } from "@/lib/regras/criacao";
 import { derive } from "@/lib/regras/derive";
@@ -17,7 +18,7 @@ function Lista({ itens, vazio }) {
       {itens.map(({ f, a }, i) => (
         <li key={i} className="flex flex-wrap gap-x-2">
           <Link para={rotaFicha(f)} className="font-medium hover:text-aura">{f.nome}</Link>
-          <span className="text-suave">{f.tipo === "jogador" ? "(bloqueia)" : ""} {a.mensagem}</span>
+          <span className="text-suave">{a.mensagem}</span>
         </li>
       ))}
     </ul>
@@ -36,8 +37,8 @@ export function Auditoria() {
     if (!r) return null;
     const orfaos = [];
     const maximo = [];
-    const orcamento = [];
     const requisitos = [];
+    const outros = [];
     for (const f of loja.fichas) {
       const d = derive(f, r);
       const c = verificarCriacao(f, r, d);
@@ -45,11 +46,11 @@ export function Auditoria() {
       for (const o of d.orfaos.pericias_nen) orfaos.push({ chave: `${f.id}|nen:${o.id}`, f, id: o.id, nome: null, pontos: o.pontos, nen: true });
       for (const a of c.avisos) {
         if (a.codigo === "pericia_acima_do_maximo" || a.codigo === "tecnica_acima_do_maximo") maximo.push({ f, a });
-        if (a.codigo === "pericias_acima_do_orcamento" || a.codigo === "nen_acima_do_orcamento") orcamento.push({ f, a });
-        if (a.codigo === "habilidade_sem_requisito" || a.codigo === "habilidade_inexistente") requisitos.push({ f, a });
+        else if (a.codigo === "habilidade_sem_requisito" || a.codigo === "habilidade_inexistente") requisitos.push({ f, a });
+        else if (a.codigo !== "pontos_orfaos") outros.push({ f, a }); // órfãos já estão na tabela acima
       }
     }
-    return { orfaos, maximo, orcamento, requisitos };
+    return { orfaos, maximo, requisitos, outros };
   }, [loja.fichas, r]);
 
   if (!r || !dados) return <main className="mx-auto max-w-6xl px-4 py-8"><Vazio titulo="O ruleset ativo tem erros." /></main>;
@@ -91,14 +92,14 @@ export function Auditoria() {
 
   const destinoNome = r.pericias.find((p) => p.id === destino)?.nome;
   const textos = {
-    devolver: `Os pontos de ${selecionados.length} item(ns) saem das perícias órfãs e voltam a ficar livres no orçamento das fichas.`,
+    devolver: `Os pontos de ${selecionados.length} item(ns) saem das perícias órfãs e deixam de contar nas fichas.`,
     apagar: `Os pontos de ${selecionados.length} item(ns) serão descartados.`,
     remapear: `Os pontos de ${selecionados.length} item(ns) serão somados em ${destinoNome ?? "?"} e saem das perícias órfãs.`,
   };
 
   return (
     <main className="mx-auto w-full max-w-[1480px] px-4 py-8 lg:px-8">
-      <Titulo sub="O que ficou fora do sistema depois de alguma mudança. Para NPC e fera é só informativo.">Auditoria</Titulo>
+      <Titulo sub="O que ficou fora do sistema ou das regras depois de alguma mudança. É só informativo: nada aqui impede salvar.">Auditoria</Titulo>
       {resultado && (
         <p role="status" className={`mt-3 rounded-lg px-3 py-2 text-sm ${resultado.erro ? "bg-erro-fundo text-erro" : "bg-salvo/10 text-salvo"}`}>{resultado.texto}</p>
       )}
@@ -137,7 +138,7 @@ export function Auditoria() {
                 </table>
               </div>
               <div className="mt-3 flex flex-wrap items-end gap-2">
-                <Botao pequeno disabled={!selecionados.length} onClick={() => setAcao("devolver")}>Devolver ao orçamento</Botao>
+                <Botao pequeno disabled={!selecionados.length} onClick={() => setAcao("devolver")}>Liberar pontos</Botao>
                 <Botao pequeno variante="perigo" disabled={!selecionados.length} onClick={() => setAcao("apagar")}>Apagar</Botao>
                 <div className="flex items-end gap-2">
                   <Selecao id="orf-destino" aria-label="Remapear para" valor={destino} aoMudar={setDestino} vazio="Remapear para…" opcoes={r.pericias.filter((p) => p.ativa).map((p) => ({ valor: p.id, rotulo: p.nome }))} className="h-9" />
@@ -150,11 +151,11 @@ export function Auditoria() {
         <Painel titulo={`Acima do máximo (${dados.maximo.length})`}>
           <Lista itens={dados.maximo} vazio="Nenhuma ficha acima do máximo por perícia ou técnica." />
         </Painel>
-        <Painel titulo={`Acima do orçamento (${dados.orcamento.length})`}>
-          <Lista itens={dados.orcamento} vazio="Nenhuma ficha acima do orçamento." />
-        </Painel>
         <Painel titulo={`Habilidade sem requisito (${dados.requisitos.length})`}>
           <Lista itens={dados.requisitos} vazio="Todas as habilidades escolhidas têm o requisito cumprido." />
+        </Painel>
+        <Painel titulo={`Outros avisos (${dados.outros.length})`}>
+          <Lista itens={dados.outros} vazio="Nenhum outro aviso." />
         </Painel>
       </div>
       <Confirmar aberto={!!acao} titulo="Confirmar ação em lote" texto={textos[acao] ?? ""} rotulo="Confirmar" perigo={acao === "apagar"} aoConfirmar={executar} aoFechar={() => setAcao(null)} />

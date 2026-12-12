@@ -596,7 +596,7 @@ function AbaCriacao({ r, set }) {
         <Entrada id="cr-gerais" tipo="number" valor={c.habilidades_gerais ?? ""} aoMudar={(v) => set((x) => { x.criacao.habilidades_gerais = v === "" ? null : Math.max(0, Math.floor(Number(v))); })} />
       </Campo>
       {num("nao_desperto_bonus_pericia", "Não desperto: pontos extras")}
-      <p className="text-sm text-suave sm:col-span-2 lg:col-span-3">Estes números só bloqueiam ficha de jogador. Para NPC e fera, são informativos.</p>
+      <p className="text-sm text-suave sm:col-span-2 lg:col-span-3">Estes números aparecem nas regras (página Sistema), mas o site não limita nem bloqueia a criação por eles: a ficha mostra só o contador de pontos gastos. O máximo por perícia e por técnica continua marcado na ficha e na auditoria.</p>
     </div>
   );
 }
