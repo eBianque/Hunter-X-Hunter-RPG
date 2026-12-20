@@ -69,6 +69,17 @@ with sync_playwright() as p:
     confere("NPC: tipo de Nen pelo hexágono gravado", sql("select tipo_nen_id from fichas where nome='Kazu Renner'"), "intensificador")
     confere("NPC: nada derivado no banco (sem coluna vida)", sql("select count(*) from information_schema.columns where table_name='fichas' and column_name in ('vida','pe','aura')"), "0")
 
+    # Hatsu: sem mão, grau nem seletor de condição; efeitos de combate e custo gravados
+    pg.click("button:has-text('Adicionar habilidade de Hatsu')"); esperar_salvo(pg)
+    hz = pg.locator("fieldset:has(legend:has-text('Hatsu 1'))")
+    confere("Hatsu: sem campos de mão, grau e condição",
+            [hz.locator("label", has_text="Mão").count(), hz.locator("label", has_text="Grau").count(), hz.locator("label:text-is('Condição')").count()], [0, 0, 0])
+    hz.locator("input[id$='-combate']").fill("Atordoado na primeira troca"); esperar_salvo(pg)
+    hz.locator("input[id$='-custo']").fill("3"); esperar_salvo(pg)
+    confere("Hatsu: efeitos de combate e custo gravados",
+            sql("select (hatsu->0->>'efeitos_combate') || '|' || (hatsu->0->>'custo_pa') || '|' || (hatsu->0 ? 'grau')::text from fichas where nome='Kazu Renner'"),
+            "Atordoado na primeira troca|3|false")
+
     # novo NPC
     pg.goto(URL + "/npcs/novo"); pg.locator("#fi-nome").wait_for()
     pg.fill("#fi-nome", "Guarda do Porto"); pg.click("button:has-text('Salvar NPC')")

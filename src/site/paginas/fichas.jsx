@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { verificarCriacao } from "@/lib/regras/criacao";
 import { derive } from "@/lib/regras/derive";
-import { custoSugerido, lerHatsu } from "@/lib/regras/hatsu";
+import { lerHatsu } from "@/lib/regras/hatsu";
 import { agoraIso, apagar, docRulesetAtivo, gravar, novoId, rulesetAtivo, useLoja } from "../loja";
 import { semAcento } from "../md";
 import {
@@ -193,13 +193,11 @@ function HatsuVer({ f, d, r }) {
     <div className="grid gap-3 md:grid-cols-2">
       {lista.map((h) => {
         const pericia = d.pericias.find((p) => p.id === h.teste);
-        const c = custoSugerido(h, f.tipo_nen_id, r);
-        const custo = h.custo_pa ?? c.custo;
         return (
           <article key={h.id} className="rounded-lg border border-aura/30 bg-aura-fundo/40 p-3">
             <div className="flex flex-wrap items-baseline gap-2">
               <h4 className="mr-auto font-semibold">{h.nome || "Hatsu sem nome"}</h4>
-              <Selo cor="aura">{custo ?? "?"} PA</Selo>
+              {h.custo_pa !== null && <Selo cor="aura">{h.custo_pa} PA</Selo>}
             </div>
             <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-sm">
               {pericia && (
@@ -216,16 +214,10 @@ function HatsuVer({ f, d, r }) {
                   <dd>{h.caracteristicas.map((id) => r.hatsu.caracteristicas.find((x) => x.id === id)?.nome ?? id).join(", ")}</dd>
                 </>
               )}
-              {h.grau && (
+              {h.efeitos_combate && (
                 <>
-                  <dt className="text-suave">Grau</dt>
-                  <dd>{r.hatsu.graus.find((g) => g.id === h.grau)?.nome ?? h.grau}</dd>
-                </>
-              )}
-              {h.mao && (
-                <>
-                  <dt className="text-suave">Mão</dt>
-                  <dd>{r.janken.abordagens.find((a) => a.id === h.mao)?.nome ?? h.mao}</dd>
+                  <dt className="text-suave">Efeitos de combate</dt>
+                  <dd>{h.efeitos_combate}</dd>
                 </>
               )}
             </dl>
@@ -738,7 +730,7 @@ function MesaPericias({ d, compacta }) {
   );
 }
 
-function MesaPoderes({ f, d, r, aberto }) {
+function MesaPoderes({ f, d, aberto }) {
   const hatsu = (f.hatsu ?? []).map(lerHatsu);
   return (
     <>
@@ -769,11 +761,11 @@ function MesaPoderes({ f, d, r, aberto }) {
           <ul className="mt-2 space-y-3">
             {hatsu.map((h) => {
               const p = d.pericias.find((x) => x.id === h.teste);
-              const custo = h.custo_pa ?? custoSugerido(h, f.tipo_nen_id, r).custo;
               return (
                 <li key={h.id} className="rounded-lg border border-aura/30 bg-aura-fundo/40 p-3">
-                  <strong>{h.nome || "Hatsu sem nome"}</strong> <span className="text-aura">{custo ?? "?"} PA</span>
+                  <strong>{h.nome || "Hatsu sem nome"}</strong> {h.custo_pa !== null && <span className="text-aura">{h.custo_pa} PA</span>}
                   {p && <p className="text-sm">{p.nome} {p.total} · ½ {p.dificil.valor} · ⅕ {p.extremo.valor}</p>}
+                  {h.efeitos_combate && <p className="text-sm">Combate: {h.efeitos_combate}</p>}
                   {h.efeito && <p className="text-sm text-suave">{h.efeito}</p>}
                 </li>
               );

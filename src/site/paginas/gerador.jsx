@@ -102,10 +102,7 @@ export function Gerador() {
                 <Painel titulo="Semente de Hatsu">
                   <p className="text-sm">
                     <Selo cor="aura">{r.hatsu.caracteristicas.find((x) => x.id === semente.caracteristicas[0])?.nome}</Selo>{" "}
-                    grau <strong>{r.hatsu.graus.find((x) => x.id === semente.grau)?.nome}</strong>
-                    {semente.condicao && <> · condição <strong>{r.hatsu.condicoes.find((x) => x.id === semente.condicao)?.nome}</strong></>}
-                    {" "}· mão <strong>{r.janken.abordagens.find((x) => x.id === semente.mao)?.nome}</strong>
-                    {" "}· teste <strong>{r.pericias.find((x) => x.id === semente.teste)?.nome}</strong>
+                    teste <strong>{r.pericias.find((x) => x.id === semente.teste)?.nome}</strong>
                   </p>
                   <p className="mt-1 text-sm text-suave">{r.hatsu.caracteristicas.find((x) => x.id === semente.caracteristicas[0])?.descricao}</p>
                   <p className="mt-2 text-xs text-apagado">Nome e efeito ficam em branco: o Hatsu é seu para escrever.</p>

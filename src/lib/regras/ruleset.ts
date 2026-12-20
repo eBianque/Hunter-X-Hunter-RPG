@@ -215,7 +215,7 @@ export const NivelAmeaca = z.strictObject({
   pontos_nen: InteiroNaoNegativo,
   maximo_por_tecnica: InteiroNaoNegativo,
   tecnicas_avancadas: InteiroNaoNegativo,
-  /** Grau máximo da semente de Hatsu que o gerador propõe. */
+  /** Grau de Hatsu do nível (do documento). O gerador não usa mais: a ficha não tem grau. */
   grau_hatsu: Slug,
 });
 

@@ -1,8 +1,6 @@
 /**
- * Hatsu da ficha: o que o mestre escreve (escolhas) e o custo sugerido pela
- * tabela do documento (derivado, nunca gravado). O custo final é decisão do
- * mestre ("é a base caso precise, mas é maleável"): fica em custo_pa quando ele
- * define; null quer dizer "use o sugerido".
+ * Hatsu da ficha: só o que o mestre escreve (escolhas). Não há mão nem grau, e
+ * o custo em PA é o número que o mestre define (sem sugestão automática).
  */
 import { afinidade } from "./afinidade";
 import type { Ruleset } from "./ruleset";
@@ -15,13 +13,9 @@ export type HatsuFicha = {
   teste: string;
   /** ids das características (Reforçar, Lançar...). */
   caracteristicas: string[];
-  /** id da abordagem do Janken ("" = nenhuma). */
-  mao: string;
-  /** id do grau de efeito ("" = não definido). */
-  grau: string;
-  /** id da condição que reduz o custo ("" = nenhuma). */
-  condicao: string;
-  /** Custo final definido pelo mestre; null = usar o sugerido. */
+  /** Efeitos de combate, em texto livre. */
+  efeitos_combate: string;
+  /** Custo em PA definido pelo mestre; null = ainda não definido. */
   custo_pa: number | null;
   efeito: string;
   fora_de_combate: string;
@@ -35,9 +29,7 @@ export function hatsuVazio(id: string): HatsuFicha {
     nome: "",
     teste: "",
     caracteristicas: [],
-    mao: "",
-    grau: "",
-    condicao: "",
+    efeitos_combate: "",
     custo_pa: null,
     efeito: "",
     fora_de_combate: "",
@@ -45,7 +37,10 @@ export function hatsuVazio(id: string): HatsuFicha {
   };
 }
 
-/** Lê um item qualquer de fichas.hatsu com tolerância (dados antigos ou incompletos). */
+/**
+ * Lê um item qualquer de fichas.hatsu com tolerância (dados antigos ou
+ * incompletos). Campos que saíram da ficha (mão, grau, condição) são ignorados.
+ */
 export function lerHatsu(item: unknown, indice: number): HatsuFicha {
   const o = (item && typeof item === "object" ? item : {}) as Record<string, unknown>;
   const s = (v: unknown) => (typeof v === "string" ? v : "");
@@ -54,9 +49,7 @@ export function lerHatsu(item: unknown, indice: number): HatsuFicha {
     nome: s(o.nome),
     teste: s(o.teste),
     caracteristicas: Array.isArray(o.caracteristicas) ? o.caracteristicas.filter((x): x is string => typeof x === "string") : [],
-    mao: s(o.mao),
-    grau: s(o.grau),
-    condicao: s(o.condicao),
+    efeitos_combate: s(o.efeitos_combate),
     custo_pa: typeof o.custo_pa === "number" ? o.custo_pa : null,
     efeito: s(o.efeito),
     fora_de_combate: s(o.fora_de_combate),
@@ -64,49 +57,18 @@ export function lerHatsu(item: unknown, indice: number): HatsuFicha {
   };
 }
 
-export type CustoSugerido = {
-  /** null quando falta grau ou alguma característica não é permitida. */
-  custo: number | null;
-  grau_pa: number;
-  acrescimo: number;
-  reducao: number;
-  /** Menor afinidade entre as características escolhidas. */
-  afinidade: number | null;
-  /** O grau escolhido passa do teto que a afinidade permite. */
-  acima_do_teto: boolean;
-  /** Alguma característica é proibida para o tipo (afinidade 0). */
-  proibida: boolean;
-};
-
 /**
- * Custo sugerido pela tabela do documento: custo do grau + acréscimo da
- * afinidade − redução da condição, com o mínimo do ruleset. Com várias
- * características, vale a de menor afinidade.
+ * Alguma característica escolhida é proibida para o tipo de Nen: a afinidade
+ * dela cai numa linha da tabela do ruleset que não é permitida (ex.:
+ * Especialização para quem não é Especialista).
  */
-export function custoSugerido(h: HatsuFicha, tipoNenId: string | null, r: Ruleset): CustoSugerido {
-  const grau = r.hatsu.graus.find((g) => g.id === h.grau);
-  const cond = r.hatsu.condicoes.find((c) => c.id === h.condicao);
-  const afinidades = h.caracteristicas
-    .map((id) => r.hatsu.caracteristicas.find((c) => c.id === id))
-    .filter((c) => c !== undefined)
-    .map((c) => (tipoNenId ? afinidade(r, tipoNenId, c.categoria_id) : null))
-    .filter((a): a is number => a !== null);
-  const af = afinidades.length > 0 ? Math.min(...afinidades) : null;
-  const linha = af === null ? null : r.hatsu.afinidade_custo.find((l) => l.afinidade === af) ?? null;
-  const proibida = linha !== null && !linha.permitido;
-  const acrescimo = linha && linha.permitido ? linha.acrescimo_pa : 0;
-  const reducao = cond?.reducao_pa ?? 0;
-  const ordem = r.hatsu.graus.map((g) => g.id);
-  const teto = linha?.grau_maximo ?? null;
-  const acimaDoTeto = !!grau && teto !== null && ordem.indexOf(grau.id) > ordem.indexOf(teto);
-
-  return {
-    custo: grau && !proibida ? Math.max(r.hatsu.custo_minimo, grau.custo_pa + acrescimo - reducao) : null,
-    grau_pa: grau?.custo_pa ?? 0,
-    acrescimo,
-    reducao,
-    afinidade: af,
-    acima_do_teto: acimaDoTeto,
-    proibida,
-  };
+export function caracteristicaProibida(h: HatsuFicha, tipoNenId: string | null, r: Ruleset): boolean {
+  if (!tipoNenId) return false;
+  return h.caracteristicas.some((id) => {
+    const car = r.hatsu.caracteristicas.find((c) => c.id === id);
+    if (!car) return false;
+    const af = afinidade(r, tipoNenId, car.categoria_id);
+    const linha = af === null ? null : r.hatsu.afinidade_custo.find((l) => l.afinidade === af);
+    return !!linha && !linha.permitido;
+  });
 }

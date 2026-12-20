@@ -6,7 +6,7 @@
 // derive(ficha, ruleset ativo); aqui só se mexe em escolhas.
 import { useState } from "react";
 import { afinidade } from "@/lib/regras/afinidade";
-import { custoSugerido, hatsuVazio, lerHatsu } from "@/lib/regras/hatsu";
+import { caracteristicaProibida, hatsuVazio, lerHatsu } from "@/lib/regras/hatsu";
 import { novoId } from "../loja";
 import { semAcento } from "../md";
 import { formulaLegivel } from "../tabelas";
@@ -487,7 +487,7 @@ export function EditorHatsu({ f, r, mudar }) {
     <div className="space-y-4">
       <div className="grid gap-4 2xl:grid-cols-2">
         {lista.map((h, i) => {
-          const c = custoSugerido(h, f.tipo_nen_id, r);
+          const proibida = caracteristicaProibida(h, f.tipo_nen_id, r);
           const pref = `hz-${h.id}`;
           return (
             <fieldset key={h.id} className="min-w-0 rounded-xl border border-aura/25 bg-aura-fundo/20 p-4">
@@ -523,29 +523,16 @@ export function EditorHatsu({ f, r, mudar }) {
                 </div>
               </div>
               <div className="mt-3 grid gap-3 sm:grid-cols-4">
-                <Campo id={`${pref}-mao`} rotulo="Mão">
-                  <Selecao id={`${pref}-mao`} valor={h.mao} aoMudar={(v) => mudarItem(i, "mao", v)} vazio="—" opcoes={r.janken.abordagens.map((a) => ({ valor: a.id, rotulo: a.nome }))} className={DENSO} />
-                </Campo>
-                <Campo id={`${pref}-grau`} rotulo="Grau">
-                  <Selecao id={`${pref}-grau`} valor={h.grau} aoMudar={(v) => mudarItem(i, "grau", v)} vazio="—" opcoes={r.hatsu.graus.map((g) => ({ valor: g.id, rotulo: `${g.nome} (${g.custo_pa} PA)` }))} className={DENSO} />
-                </Campo>
-                <Campo id={`${pref}-cond`} rotulo="Condição">
-                  <Selecao id={`${pref}-cond`} valor={h.condicao} aoMudar={(v) => mudarItem(i, "condicao", v)} vazio="nenhuma" opcoes={r.hatsu.condicoes.map((x) => ({ valor: x.id, rotulo: `${x.nome} (−${x.reducao_pa})` }))} className={DENSO} />
-                </Campo>
+                <div className="sm:col-span-3">
+                  <Campo id={`${pref}-combate`} rotulo="Efeitos de combate">
+                    <Entrada id={`${pref}-combate`} valor={h.efeitos_combate} aoMudar={(v) => mudarItem(i, "efeitos_combate", v)} className={DENSO} />
+                  </Campo>
+                </div>
                 <Campo id={`${pref}-custo`} rotulo="Custo PA">
-                  <Entrada id={`${pref}-custo`} tipo="number" valor={h.custo_pa ?? ""} placeholder={c.custo ?? ""} aoMudar={(v) => mudarItem(i, "custo_pa", v === "" ? null : v)} className={DENSO} />
+                  <Entrada id={`${pref}-custo`} tipo="number" min={0} valor={h.custo_pa ?? ""} aoMudar={(v) => mudarItem(i, "custo_pa", v === "" ? null : v)} className={DENSO} />
                 </Campo>
               </div>
-              {(c.acima_do_teto || c.proibida) && (
-                <p className="mt-2 text-sm text-pendente">
-                  {c.proibida ? "Uma das características é proibida para este tipo de Nen." : "O grau passa do teto que a afinidade permite."}
-                </p>
-              )}
-              {c.custo !== null && (
-                <p className="mt-2 text-xs text-suave">
-                  Sugerido: grau {c.grau_pa}{c.acrescimo ? ` + afinidade ${c.afinidade}% (+${c.acrescimo})` : ""}{c.reducao ? ` − condição ${c.reducao}` : ""} = {c.custo} PA (mínimo {r.hatsu.custo_minimo}). O custo final é seu.
-                </p>
-              )}
+              {proibida && <p className="mt-2 text-sm text-pendente">Uma das características é proibida para este tipo de Nen.</p>}
               <div className="mt-3 grid gap-3 lg:grid-cols-3">
                 <Campo id={`${pref}-efeito`} rotulo="Efeito">
                   <AreaTexto id={`${pref}-efeito`} linhas={3} valor={h.efeito} aoMudar={(v) => mudarItem(i, "efeito", v)} className="lg:text-sm" />

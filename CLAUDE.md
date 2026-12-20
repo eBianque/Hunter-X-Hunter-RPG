@@ -88,6 +88,11 @@ Convenções do motor:
   técnica continua marcado na ficha e na auditoria, sem bloquear.
 - **Não crie ficha de jogador.** A política de RLS de jogador existe e está
   ativa, mas é inócua enquanto não houver ficha com `tipo = 'jogador'`.
+- **Hatsu na ficha** (`src/lib/regras/hatsu.ts`): habilidade, teste, características,
+  efeitos de combate, custo PA, efeito, fora de combate e condições/juramento. Não
+  tem mão nem grau (decisão do mestre), e o custo PA é o número que o mestre
+  escreve, sem sugestão automática. Itens antigos com `mao`, `grau` ou `condicao`
+  são lidos ignorando esses campos.
 - Fera é `fichas.tipo = 'fera'`: mesmo ruleset, mesmo motor. O que é só dela
   (tamanho, habitat, comportamento) vai em `fichas.extra`.
 - Não invente regra, perícia, fórmula ou valor. A fonte é o documento de regras

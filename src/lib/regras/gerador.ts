@@ -147,11 +147,6 @@ export function gerarNpc(opcoes: OpcoesGerador, r: Ruleset): ResultadoGerador {
       .filter(({ af }) => r.hatsu.afinidade_custo.find((l) => l.afinidade === af)?.permitido);
     const escolha = sortearPeso(permitidas, ({ af }) => af * af, sorteio);
     if (escolha) {
-      const linha = r.hatsu.afinidade_custo.find((l) => l.afinidade === escolha.af)!;
-      const ordem = r.hatsu.graus.map((x) => x.id);
-      let iGrau = ordem.indexOf(nivel.grau_hatsu);
-      if (linha.grau_maximo) iGrau = Math.min(iGrau, ordem.indexOf(linha.grau_maximo));
-      const cond = r.hatsu.condicoes.length ? r.hatsu.condicoes[Math.floor(sorteio() * r.hatsu.condicoes.length)] : null;
       const derivadoFinal = derive(base, r);
       const teste =
         [...derivadoFinal.pericias].sort((a, b) => peso(b.id) * b.total - peso(a.id) * a.total)[0]?.id ?? "";
@@ -160,9 +155,7 @@ export function gerarNpc(opcoes: OpcoesGerador, r: Ruleset): ResultadoGerador {
         nome: "",
         teste,
         caracteristicas: [escolha.c.id],
-        mao: tipo.mao_natural,
-        grau: ordem[Math.max(0, iGrau)],
-        condicao: cond?.id ?? "",
+        efeitos_combate: "",
         custo_pa: null,
         efeito: "",
         fora_de_combate: "",
